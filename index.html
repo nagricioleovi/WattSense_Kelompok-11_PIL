@@ -418,7 +418,7 @@
                   </div>
 
                   <div class="pt-1">
-                    <span class="text-xs font-medium text-sky-100 block">Biaya Periode (Data Spreadsheet)</span>
+                    <span class="text-xs font-medium text-sky-100 block">Biaya Periode </span>
                     <div id="heroCost" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5 tabular-nums">
                       Rp 0
                     </div>
@@ -639,8 +639,7 @@
                   </div>
                 </div>
                 <div id="cardVolt" class="text-xl font-extrabold text-[#0f172a] dark:text-white mt-2">-- V</div>
-                <p id="cardVoltSub" class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">Min 198 V • Max 231 V 
-                  (SPLN No.1:1978)</p>
+                <p id="cardVoltSub" class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">Min 198 V • Max 231 V (SPLN 1:1978)</p>
               </div>
 
               <div class="clean-card rounded-2xl p-4">
@@ -2809,7 +2808,7 @@
       const avgPF = filteredLogs.reduce((s, d) => s + d.pf, 0) / filteredLogs.length;
 
       document.getElementById("cardVolt").textContent = `${latest.voltage.toFixed(1)} V`;
-      document.getElementById("cardVoltSub").textContent = `Min ${minV.toFixed(0)}V • Max ${maxV.toFixed(0)}V`;
+      document.getElementById("cardVoltSub").textContent = "Min 198 V • Max 231 V (SPLN 1:1978)";
       document.getElementById("cardCurr").textContent = `${latest.current.toFixed(2)} A`;
       document.getElementById("cardPeak").textContent = `${peakW.toFixed(0)} W`;
       document.getElementById("cardAvgSub").textContent = `Rata-rata: ${avgW.toFixed(0)} W`;
