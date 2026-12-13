@@ -170,6 +170,15 @@
     .dark #iconMoon { display: none; }
     .light #iconSun { display: none; }
 
+    .spark { width: 100%; height: 28px; display: block; margin-top: 8px; }
+    #heatmapGrid { display: grid; grid-template-columns: 64px repeat(24, minmax(0, 1fr)); gap: 3px; font-size: 10px; min-width: 560px; }
+    .hm-head, .hm-label { color: #64748b; display: flex; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .hm-head { justify-content: center; height: 14px; }
+    .hm-label { white-space: nowrap; font-size: 11px; }
+    .hm-cell { height: 20px; border-radius: 4px; background: #f1f5f9; }
+    .dark .hm-cell { background: rgba(51, 65, 85, 0.5); }
+    .dark .hm-head, .dark .hm-label { color: #94a3b8; }
+
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 6px; }
   </style>
@@ -388,10 +397,22 @@
       <!-- VIEW 1: DASHBOARD MONITORING UTAMA                                  -->
       <!-- =================================================================== -->
       <main id="dashboardView" class="px-4 lg:px-0 pt-4">
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
 
           <!-- PANEL KIRI -->
           <div class="xl:col-span-7 space-y-4">
+
+            <section id="sectionSummary" class="clean-card rounded-2xl p-4 animate-fade-up stagger-1">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-[#e0f2fe] text-[#0284c7] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-0.5">Ringkasan otomatis</div>
+                  <p id="autoSummaryText" class="text-sm text-[#0f172a] dark:text-slate-200 leading-relaxed">Menyusun ringkasan...</p>
+                </div>
+              </div>
+            </section>
 
             <!-- 1. HERO CARD & KAPASITAS DAYA -->
             <section id="sectionHero" class="hero-sky-gradient rounded-2xl p-5 sm:p-6 text-white relative overflow-hidden animate-fade-up stagger-1">
@@ -410,7 +431,7 @@
                   </div>
 
                   <div class="pt-1">
-                    <span class="text-xs font-medium text-sky-100 block">Biaya Periode (Data Spreadsheet)</span>
+                    <span class="text-xs font-medium text-sky-100 block">Biaya Periode</span>
                     <div id="heroCost" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5 tabular-nums">
                       Rp 0
                     </div>
@@ -616,10 +637,18 @@
               </div>
             </section>
 
+
+            <section id="sectionHeatmap" class="clean-card rounded-2xl p-4 sm:p-5 animate-fade-up stagger-2">
+              <div class="mb-3">
+                <h2 class="font-extrabold text-sm text-[#0f172a] dark:text-white">Pola Pemakaian per Jam</h2>
+                <p class="text-[11px] text-[#64748b] dark:text-slate-400">Makin pekat, makin besar rata-rata daya. Data 7 hari terakhir.</p>
+              </div>
+              <div class="overflow-x-auto"><div id="heatmapGrid"></div></div>
+            </section>
           </div>
 
           <!-- PANEL KANAN -->
-          <div class="xl:col-span-5 space-y-4">
+          <div class="xl:col-span-5 space-y-4 xl:flex xl:flex-col">
 
             <!-- 3. GRID 6 KARTU PARAMETER (TERMASUK DAYA AKTIF & FREKUENSI) -->
             <section class="grid grid-cols-2 gap-3 tabular-nums animate-fade-up stagger-3">
@@ -632,6 +661,7 @@
                 </div>
                 <div id="cardVolt" class="text-xl font-extrabold text-[#0f172a] dark:text-white mt-2">-- V</div>
                 <p id="cardVoltSub" class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">Min --V • Max --V</p>
+                <svg id="sparkVolt" class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg>
               </div>
 
               <div class="clean-card rounded-2xl p-4">
@@ -643,6 +673,7 @@
                 </div>
                 <div id="cardCurr" class="text-xl font-extrabold text-[#0f172a] dark:text-white mt-2">-- A</div>
                 <p id="cardPFSub" class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">Frekuensi: -- Hz</p>
+                <svg id="sparkCurr" class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg>
               </div>
 
               <div class="clean-card rounded-2xl p-4">
@@ -677,6 +708,7 @@
                 </div>
                 <div id="cardActivePower" class="text-xl font-extrabold text-[#f97316] mt-2">-- W</div>
                 <p id="cardActivePowerSub" class="text-[11px] text-[#64748b] dark:text-slate-400 mt-1 font-medium">Beban Real-time</p>
+                <svg id="sparkPower" class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg>
               </div>
 
               <!-- KARTU BARU: FREKUENSI -->
@@ -739,12 +771,12 @@
             </section>
 
             <!-- 6. PRATINJAU LANGSUNG TABEL EXCEL (Laptop) -->
-            <section class="hidden lg:block clean-card rounded-2xl overflow-hidden animate-fade-up stagger-5">
+            <section class="hidden lg:flex lg:flex-col clean-card rounded-2xl overflow-hidden animate-fade-up stagger-5 xl:flex-1 xl:min-h-0">
               <div class="px-4 py-3 border-b border-[#e2e8f0] dark:border-slate-800/80 flex items-center justify-between">
                 <span class="text-xs font-bold text-[#0f172a] dark:text-slate-200">Log Terbaru (Data Spreadsheet)</span>
                 <span id="desktopRowLabel" class="text-[11px] font-medium text-[#64748b]">0 baris</span>
               </div>
-              <div class="overflow-auto max-h-[220px]">
+              <div class="overflow-auto flex-1 max-h-[220px] xl:max-h-none">
                 <table class="w-full text-[11px] text-left border-collapse tabular-nums">
                   <thead class="bg-[#f8fafc] dark:bg-slate-900/90 text-[#64748b] dark:text-slate-400 sticky top-0">
                     <tr>
@@ -958,7 +990,7 @@
               <th class="p-3 font-semibold text-right">Reaktif (VAR)</th>
               <th class="p-3 font-semibold text-right">PF</th>
               <th class="p-3 font-semibold text-right">Energi (kWh)</th>
-              <th class="p-3 font-semibold text-right">Biaya Sheet (Rp)</th>
+              <th class="p-3 font-semibold text-right">Biaya (Rp)</th>
             </tr>
           </thead>
           <tbody id="excelBody" class="divide-y divide-[#e2e8f0] dark:divide-slate-800/70 text-[#0f172a] dark:text-slate-300"></tbody>
@@ -1060,7 +1092,7 @@
         <!-- Informasi Teknis Sistem -->
         <div class="space-y-2 pt-1">
           <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026, Universitas Pertamina.</p>
-          <p>• <strong>Sinkronisasi Biaya Spreadsheet:</strong> Nilai biaya diambil langsung dari kolom biaya pada Spreadsheet tanpa perhitungan ulang tarif.</p>
+          <p>• <strong>Sinkronisasi Biaya:</strong> Nilai biaya diambil langsung dari kolom biaya pada Spreadsheet tanpa perhitungan ulang tarif.</p>
           <p>• <strong>Prediksi Grafik (Forecast):</strong> Garis proyeksi putus-putus menghitung tren perubahan Daya, Volt, Arus, dan Biaya untuk 6 jam ke depan beserta estimasi kWh.</p>
           <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
         </div>
@@ -2558,6 +2590,124 @@
       }
     }
 
+    // ===== SPARKLINE =====
+    function drawSpark(svgId, values, color) {
+      const svg = document.getElementById(svgId);
+      if (!svg || values.length < 2) return;
+      const min = Math.min(...values), max = Math.max(...values);
+      const range = max - min || 1;
+      const pts = values.map((v, i) =>
+        `${((i / (values.length - 1)) * 100).toFixed(1)},${(26 - ((v - min) / range) * 24).toFixed(1)}`
+      ).join(" ");
+      svg.innerHTML = `<polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${pts}"/>`;
+    }
+
+    // ===== HEATMAP JAM (WIB) =====
+    function renderHeatmap() {
+      const el = document.getElementById("heatmapGrid");
+      if (!el || rawLogs.length === 0) return;
+      const DAYS = 7;
+      const nowWib = Math.floor(Date.now() / 1000) + 7 * 3600;
+      const todayKey = Math.floor(nowWib / 86400);
+      const sums = {}, counts = {};
+
+      rawLogs.forEach(d => {
+        const w = d.unix + 7 * 3600;
+        const dayIdx = todayKey - Math.floor(w / 86400);
+        if (dayIdx < 0 || dayIdx >= DAYS) return;
+        const hour = Math.floor((w % 86400) / 3600);
+        const key = dayIdx + "-" + hour;
+        sums[key] = (sums[key] || 0) + d.power;
+        counts[key] = (counts[key] || 0) + 1;
+      });
+
+      let maxAvg = 1;
+      Object.keys(sums).forEach(k => { maxAvg = Math.max(maxAvg, sums[k] / counts[k]); });
+
+      let html = `<div class="hm-head"></div>`;
+      for (let h = 0; h < 24; h++) {
+        html += `<div class="hm-head">${h % 3 === 0 ? String(h).padStart(2, "0") : ""}</div>`;
+      }
+
+      for (let i = 0; i < DAYS; i++) {
+        const dayKey = todayKey - i;
+        const label = i === 0 ? "Hari ini" : i === 1 ? "Kemarin"
+          : new Date(dayKey * 86400000).toLocaleDateString("id-ID", { day: "2-digit", month: "short", timeZone: "UTC" });
+        html += `<div class="hm-label">${label}</div>`;
+
+        for (let h = 0; h < 24; h++) {
+          const key = i + "-" + h;
+          const hh = String(h).padStart(2, "0");
+          if (!counts[key]) {
+            html += `<div class="hm-cell" style="background:transparent;border:1px dashed #e2e8f0" title="${label} ${hh}.00: tidak ada data"></div>`;
+            continue;
+          }
+          const avg = sums[key] / counts[key];
+          const alpha = (0.12 + 0.88 * (avg / maxAvg)).toFixed(2);
+          html += `<div class="hm-cell" style="background:rgba(249,115,22,${alpha})" title="${label} ${hh}.00: rata-rata ${avg.toFixed(0)} W"></div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    // ===== RINGKASAN OTOMATIS =====
+    function energyAt(unix) {
+      for (let i = rawLogs.length - 1; i >= 0; i--) {
+        if (rawLogs[i].unix <= unix) return rawLogs[i].energy;
+      }
+      return null;
+    }
+
+    function buildAutoSummary(latest) {
+      const now = latest.unix;
+      const parts = [];
+
+      const e0 = latest.energy;
+      const e1 = energyAt(now - 86400);
+      const e2 = energyAt(now - 2 * 86400);
+      if (e1 !== null) {
+        const today = Math.max(0, e0 - e1);
+        if (e2 !== null) {
+          const prev = Math.max(0, e1 - e2);
+          if (prev > 0.01) {
+            const pct = ((today - prev) / prev) * 100;
+            parts.push(`Konsumsi 24 jam terakhir ${today.toFixed(2)} kWh, ${pct >= 0 ? "naik" : "turun"} ${Math.abs(pct).toFixed(0)}% dari 24 jam sebelumnya.`);
+          } else {
+            parts.push(`Konsumsi 24 jam terakhir ${today.toFixed(2)} kWh.`);
+          }
+        } else {
+          parts.push(`Konsumsi 24 jam terakhir ${today.toFixed(2)} kWh.`);
+        }
+      }
+
+      const byHour = {};
+      rawLogs.forEach(d => {
+        if (d.unix >= now - 86400) {
+          const h = d.waktu.slice(11, 13);
+          if (!byHour[h]) byHour[h] = [];
+          byHour[h].push(d.power);
+        }
+      });
+      let peakH = null, peakAvg = -1;
+      Object.keys(byHour).forEach(h => {
+        const avg = byHour[h].reduce((a, b) => a + b, 0) / byHour[h].length;
+        if (avg > peakAvg) { peakAvg = avg; peakH = h; }
+      });
+      if (peakH !== null) {
+        parts.push(`Beban rata-rata tertinggi terjadi pukul ${peakH}.00 WIB (${peakAvg.toFixed(0)} W).`);
+      }
+
+      if (latest.voltage < 195 || latest.voltage > 242) {
+        parts.push("Tegangan di luar batas aman, periksa sumber listrik.");
+      } else if (latest.power >= mcbLimitWatt * 0.8) {
+        parts.push("Beban mendekati batas MCB.");
+      } else {
+        parts.push("Semua parameter berada dalam batas aman.");
+      }
+
+      return parts.join(" ");
+    }
+
     function renderAll() {
       if (rawLogs.length === 0) return;
 
@@ -2671,6 +2821,12 @@
       document.getElementById("gaugePercentText").textContent = `${Math.round(loadRatio * 100)}% MCB`;
 
       updateSutmFlowAnimation(latest);
+      const sparkData = filteredLogs.slice(-40);
+      drawSpark("sparkVolt", sparkData.map(d => d.voltage), "#0284c7");
+      drawSpark("sparkCurr", sparkData.map(d => d.current), "#f97316");
+      drawSpark("sparkPower", sparkData.map(d => d.power), "#f97316");
+      renderHeatmap();
+      document.getElementById("autoSummaryText").textContent = buildAutoSummary(latest);
 
       const alerts = [];
       if (ageMinutes > 10) {
