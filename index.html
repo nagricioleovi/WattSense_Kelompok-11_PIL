@@ -983,18 +983,67 @@
     </div>
   </div>
 
-  <!-- MODAL 3: SYSTEM INFO -->
+  <!-- MODAL 3: SYSTEM INFO & TIM PENGEMBANG -->
   <div id="helpModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#0d1320] w-full max-w-md rounded-3xl p-5 shadow-2xl border border-[#e2e8f0] dark:border-slate-800 animate-fade-up">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="font-extrabold text-sm text-[#0f172a] dark:text-white">System Info</h2>
-        <button onclick="toggleModal('helpModal', false)" class="w-7 h-7 rounded-full bg-[#f1f5f9] dark:bg-slate-800 text-[#64748b] dark:text-slate-300 text-xs font-bold">X</button>
+    <div class="bg-white dark:bg-[#0d1320] w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#e2e8f0] dark:border-slate-800 animate-fade-up max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 pb-3 border-b border-[#e2e8f0] dark:border-slate-800">
+        <div>
+          <h2 class="font-extrabold text-sm sm:text-base text-[#0f172a] dark:text-white">System Info &amp; Tim Pengembang</h2>
+          <p class="text-[11px] font-semibold text-[#0284c7] dark:text-sky-400">Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026</p>
+        </div>
+        <button onclick="toggleModal('helpModal', false)" class="w-8 h-8 rounded-full bg-[#f1f5f9] dark:bg-slate-800 text-[#64748b] dark:text-slate-300 text-xs font-bold hover:scale-105 transition">X</button>
       </div>
-      <div class="space-y-2.5 text-xs text-[#64748b] dark:text-slate-300 leading-relaxed">
-        <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 Pengukuran dan Instrumentasi Listrik, Universitas Pertamina.</p>
-        <p>• <strong>Sinkronisasi Biaya Spreadsheet:</strong> Nilai biaya diambil langsung dari kolom biaya pada Spreadsheet tanpa perhitungan ulang tarif.</p>
-        <p>• <strong>Prediksi Grafik (Forecast):</strong> Garis proyeksi putus-putus menghitung tren perubahan Daya, Volt, Arus, dan Biaya untuk 6 jam ke depan beserta estimasi kWh.</p>
-        <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
+
+      <div class="overflow-y-auto space-y-4 pr-1 text-xs text-[#64748b] dark:text-slate-300 leading-relaxed">
+        
+        <!-- Kartu Foto & Anggota Tim Pengembang -->
+        <div class="rounded-2xl bg-[#f8fafc] dark:bg-slate-900/90 border border-[#e2e8f0] dark:border-slate-800 p-3.5 space-y-3">
+          <div class="relative rounded-xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 aspect-[16/10] bg-slate-200 dark:bg-slate-800">
+            <img src="tim-kelompok11.jpg" alt="Tim Pengembang Kelompok 11 - Universitas Pertamina"
+              onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-[11px] text-slate-400 p-4 text-center\'>Pastikan file <b>tim-kelompok11.jpg</b> sudah diupload ke repository GitHub</div>'"
+              class="w-full h-full object-cover object-top" />
+            <span class="absolute bottom-2 left-2 bg-slate-950/75 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+              Universitas Pertamina • Teknik Elektro (EE5-2026)
+            </span>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0f172a] dark:text-white mb-2">
+              Tim Pengembang — Kelompok 11
+            </div>
+            <div class="divide-y divide-[#e2e8f0] dark:divide-slate-800 bg-white dark:bg-slate-950/60 rounded-xl border border-[#e2e8f0] dark:border-slate-800 overflow-hidden tabular-nums">
+              <div class="flex items-center justify-between px-3 py-2">
+                <span class="font-bold text-[#0f172a] dark:text-slate-200">Denny Chusniyanto</span>
+                <span class="text-[11px] font-bold text-[#0284c7] dark:text-sky-400 bg-[#e0f2fe] dark:bg-sky-500/15 px-2 py-0.5 rounded-md">102123009</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2">
+                <span class="font-bold text-[#0f172a] dark:text-slate-200">Faiz Rizki Athallah</span>
+                <span class="text-[11px] font-bold text-[#0284c7] dark:text-sky-400 bg-[#e0f2fe] dark:bg-sky-500/15 px-2 py-0.5 rounded-md">102123006</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2">
+                <span class="font-bold text-[#0f172a] dark:text-slate-200">Iqbal Dwi Fanzani</span>
+                <span class="text-[11px] font-bold text-[#0284c7] dark:text-sky-400 bg-[#e0f2fe] dark:bg-sky-500/15 px-2 py-0.5 rounded-md">102123021</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2">
+                <span class="font-bold text-[#0f172a] dark:text-slate-200">Nanda Agricioleovi</span>
+                <span class="text-[11px] font-bold text-[#0284c7] dark:text-sky-400 bg-[#e0f2fe] dark:bg-sky-500/15 px-2 py-0.5 rounded-md">102123022</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2">
+                <span class="font-bold text-[#0f172a] dark:text-slate-200">Agatha Fundrake S.</span>
+                <span class="text-[11px] font-bold text-[#0284c7] dark:text-sky-400 bg-[#e0f2fe] dark:bg-sky-500/15 px-2 py-0.5 rounded-md">102123027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informasi Teknis Sistem -->
+        <div class="space-y-2 pt-1">
+          <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026, Universitas Pertamina.</p>
+          <p>• <strong>Sinkronisasi Biaya Spreadsheet:</strong> Nilai biaya diambil langsung dari kolom biaya pada Spreadsheet tanpa perhitungan ulang tarif.</p>
+          <p>• <strong>Prediksi Grafik (Forecast):</strong> Garis proyeksi putus-putus menghitung tren perubahan Daya, Volt, Arus, dan Biaya untuk 6 jam ke depan beserta estimasi kWh.</p>
+          <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
+        </div>
+
       </div>
     </div>
   </div>
