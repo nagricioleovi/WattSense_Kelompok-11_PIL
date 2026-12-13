@@ -1,15 +1,26 @@
 {
-  "name": "WattSense — Kelompok 11 PIL",
+  "name": "WattSense",
   "short_name": "WattSense",
+  "description": "Monitoring listrik real-time - Kelompok 11 PIL Universitas Pertamina",
+  "id": "./index.html",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f8fafc",
   "theme_color": "#0284c7",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3103/3103446.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
