@@ -167,13 +167,20 @@
       to { stroke-dashoffset: -40; }
     }
 
-    /* Animasi Gelombang Suara SmartWatt */
+    /* Animasi Gelombang Suara & Typing SmartWatt */
     .voice-wave-bar {
-      animation: soundWave 0.65s ease-in-out infinite alternate;
+      animation: soundWave 0.6s ease-in-out infinite alternate;
     }
     @keyframes soundWave {
       0% { transform: scaleY(0.35); }
       100% { transform: scaleY(1); }
+    }
+    .typing-dot {
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
     }
 
     .dark #iconMoon { display: none; }
@@ -236,7 +243,7 @@
         </div>
 
         <nav class="mt-6 space-y-1.5" id="sidebarNav">
-          <button onclick="navigateMenu('dashboard', this)"
+          <button id="navBtnDashboard" onclick="navigateMenu('dashboard', this)"
             class="nav-item active-nav w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl bg-white/15 text-white font-semibold text-xs shadow-xs transition-all">
             <svg class="w-5 h-5 flex-shrink-0 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
@@ -247,16 +254,29 @@
             <span class="sidebar-label truncate">Dashboard</span>
           </button>
 
-          <button onclick="navigateMenu('trends', this)"
+          <button id="navBtnSmartWatt" onclick="navigateMenu('smartwatt', this)"
+            class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sky-100/80 hover:text-white hover:bg-white/10 font-medium text-xs transition-all">
+            <div class="flex items-center gap-3.5 overflow-hidden">
+              <svg class="w-5 h-5 flex-shrink-0 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M9.5 9.5h.01"></path>
+                <path d="M14.5 9.5h.01"></path>
+              </svg>
+              <span class="sidebar-label truncate">SmartWatt AI</span>
+            </div>
+            <span class="sidebar-label text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-sky-300/25 text-sky-100">AI</span>
+          </button>
+
+          <button id="navBtnTrends" onclick="navigateMenu('trends', this)"
             class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sky-100/80 hover:text-white hover:bg-white/10 font-medium text-xs transition-all">
             <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
               <polyline points="16 7 22 7 22 13"></polyline>
             </svg>
-            <span class="sidebar-label truncate">Trends &amp; SmartWatt</span>
+            <span class="sidebar-label truncate">Trends &amp; Forecast</span>
           </button>
 
-          <button onclick="navigateMenu('hardware3d', this)"
+          <button id="navBtnHardware" onclick="navigateMenu('hardware3d', this)"
             class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sky-100/80 hover:text-white hover:bg-white/10 font-medium text-xs transition-all">
             <div class="flex items-center gap-3.5 overflow-hidden">
               <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -363,6 +383,9 @@
               <button id="topTabDashboard" onclick="switchView('dashboard')" class="px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#0284c7] dark:text-sky-300 shadow-2xs transition">
                 Monitoring
               </button>
+              <button id="topTabSmartWatt" onclick="switchView('smartwatt')" class="px-3 py-1 rounded-lg text-xs font-semibold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition">
+                SmartWatt AI
+              </button>
               <button id="topTabHardware" onclick="switchView('hardware3d')" class="px-3 py-1 rounded-lg text-xs font-semibold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition">
                 Hardware 3D
               </button>
@@ -370,16 +393,6 @@
 
             <button id="installAppBtn" onclick="installPWA()" class="hidden items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#0284c7] text-white shadow-sm hover:bg-[#0369a1] transition">
               Install App
-            </button>
-
-            <!-- Tombol Quick Voice Report SmartWatt -->
-            <button onclick="speakSmartWattReport()" title="Bacakan Laporan & Analisis SmartWatt"
-              class="w-9 h-9 rounded-xl bg-[#e0f2fe] dark:bg-sky-500/15 hover:bg-sky-200/70 dark:hover:bg-sky-500/25 border border-sky-200 dark:border-sky-500/30 text-[#0284c7] dark:text-sky-300 flex items-center justify-center transition active:scale-90">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
             </button>
 
             <!-- Tombol Smart Alerts -->
@@ -643,109 +656,6 @@
               </div>
             </section>
 
-            <!-- 2B. SMARTWATT AI ASSISTANT & VOICE REPORT -->
-            <section id="sectionSmartWatt" class="clean-card rounded-2xl p-4 sm:p-5 space-y-3.5 animate-fade-up stagger-3 border-sky-200/80 dark:border-sky-500/30">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white flex items-center justify-center shadow-sm">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                      <line x1="12" y1="19" x2="12" y2="22"></line>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <h3 class="font-extrabold text-sm text-[#0f172a] dark:text-white">SmartWatt AI &amp; Voice Report</h3>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300">
-                        Asisten Energi
-                      </span>
-                    </div>
-                    <p class="text-[11px] text-[#64748b] dark:text-slate-400">Analisis cerdas kelistrikan, laporan suara otomatis &amp; koneksi Gemini / Google AI</p>
-                  </div>
-                </div>
-
-                <!-- Pilihan Periode Laporan SmartWatt -->
-                <div class="bg-[#f1f5f9] dark:bg-slate-900/90 p-1 rounded-xl flex gap-1 text-[11px]" id="smartWattPeriodGroup">
-                  <button data-swperiod="realtime" class="sw-period-btn bg-white dark:bg-slate-800 text-[#0284c7] dark:text-sky-300 shadow-2xs font-bold px-2.5 py-1 rounded-lg transition">
-                    Saat Ini
-                  </button>
-                  <button data-swperiod="daily" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
-                    Per Hari
-                  </button>
-                  <button data-swperiod="weekly" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
-                    Per Minggu
-                  </button>
-                  <button data-swperiod="monthly" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
-                    Per Bulan
-                  </button>
-                </div>
-              </div>
-
-              <!-- Ringkasan Analisis Otomatis -->
-              <div class="rounded-xl bg-[#f8fafc] dark:bg-slate-900/80 border border-[#e2e8f0] dark:border-slate-800 p-3.5 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span id="swReportHeader" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7] dark:text-sky-400">
-                    Ringkasan &amp; Analisis (Saat Ini)
-                  </span>
-                  <div id="voiceWaveIndicator" class="hidden items-center gap-0.5 h-3.5">
-                    <span class="w-1 h-full bg-[#f97316] rounded-full voice-wave-bar" style="animation-delay: 0s"></span>
-                    <span class="w-1 h-full bg-[#0284c7] rounded-full voice-wave-bar" style="animation-delay: 0.15s"></span>
-                    <span class="w-1 h-full bg-[#f97316] rounded-full voice-wave-bar" style="animation-delay: 0.3s"></span>
-                    <span class="w-1 h-full bg-[#0284c7] rounded-full voice-wave-bar" style="animation-delay: 0.45s"></span>
-                  </div>
-                </div>
-                <p id="swAnalysisText" class="text-xs text-[#0f172a] dark:text-slate-200 leading-relaxed">
-                  Menunggu sinkronisasi data dari sensor PZEM-004T untuk menyusun laporan dan analisis kelistrikan...
-                </p>
-              </div>
-
-              <!-- Tombol Kontrol Voice Report -->
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="btnSpeakReport" onclick="speakSmartWattReport()"
-                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] active:scale-[0.98] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                  </svg>
-                  <span id="btnSpeakLabel">Bacakan Report &amp; Analisis</span>
-                </button>
-
-                <button id="btnStopVoice" onclick="stopSmartWattVoice()"
-                  class="hidden inline-flex items-center justify-center gap-1.5 bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/25 font-bold text-xs px-3 py-2.5 rounded-xl transition">
-                  Hentikan Suara
-                </button>
-
-                <button onclick="copySmartWattPrompt()"
-                  class="inline-flex items-center justify-center gap-1.5 bg-[#f1f5f9] dark:bg-slate-800 hover:bg-slate-200/70 text-[#0f172a] dark:text-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition">
-                  Salin Data Analisis
-                </button>
-              </div>
-
-              <!-- Integrasi Tanya Gemini / Google AI Mode -->
-              <div class="pt-3 border-t border-[#e2e8f0] dark:border-slate-800/80 space-y-2">
-                <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400">
-                  Konsultasi Lanjutan dengan Gemini / Google AI Mode (Otomatis menyertakan data Kost Deni)
-                </label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="smartWattQuestionInput" type="text"
-                    placeholder="Contoh: Kenapa daya malam ini naik? Bagaimana cara menghemat tagihan?"
-                    class="flex-1 bg-[#f8fafc] dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
-                  <div class="flex gap-1.5">
-                    <button onclick="askExternalAI('gemini')"
-                      class="flex-1 sm:flex-none bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:opacity-95 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition active:scale-95 whitespace-nowrap">
-                      Tanya Gemini
-                    </button>
-                    <button onclick="askExternalAI('google')"
-                      class="flex-1 sm:flex-none bg-[#ffedd5] hover:bg-orange-200/80 text-[#f97316] dark:bg-orange-500/20 dark:text-orange-300 font-bold text-xs px-3 py-2 rounded-xl transition active:scale-95 whitespace-nowrap">
-                      Google AI Mode
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
           </div>
 
           <!-- PANEL KANAN -->
@@ -903,7 +813,130 @@
       </main>
 
       <!-- =================================================================== -->
-      <!-- VIEW 2: HARDWARE & 3D DIGITAL TWIN (EXPLODED VIEW + BOM BALLOONS)   -->
+      <!-- VIEW 2: SMARTWATT AI ROOM CHAT & VOICE REPORT                       -->
+      <!-- =================================================================== -->
+      <main id="smartwattView" class="hidden px-4 lg:px-0 pt-4">
+        <div class="clean-card rounded-2xl overflow-hidden flex flex-col h-[calc(100vh-7.5rem)] min-h-[560px]">
+
+          <!-- Header Room Chat -->
+          <div class="px-4 sm:px-6 py-3.5 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white flex items-center justify-center shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-extrabold text-sm sm:text-base text-[#0f172a] dark:text-white">SmartWatt AI Assistant</h2>
+                  <span id="geminiEngineBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300">
+                    Gemini Ready
+                  </span>
+                </div>
+                <p class="text-[11px] text-[#64748b] dark:text-slate-400">Room Chat Analisis Energi &amp; Voice Report (Suara Pria)</p>
+              </div>
+            </div>
+
+            <!-- Kontrol Suara Pria & Pengaturan API Gemini -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="text-[10px] font-bold text-[#64748b] dark:text-slate-400">Suara:</span>
+                <select id="maleVoiceSelect" onchange="onMaleVoiceChange()" class="bg-transparent text-[11px] font-bold text-[#0f172a] dark:text-white focus:outline-none max-w-[160px] truncate">
+                  <option value="auto">Otomatis (Pria / Cowo)</option>
+                </select>
+              </div>
+
+              <button id="btnGlobalStopVoice" onclick="stopSmartWattVoice()"
+                class="hidden items-center gap-1.5 bg-rose-500 text-white font-bold text-[11px] px-3 py-1.5 rounded-xl shadow-xs transition active:scale-95">
+                <span>Stop Suara</span>
+              </button>
+
+              <button onclick="toggleGeminiKeyBar()" title="Atur Gemini API Key"
+                class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 text-[#0284c7] dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-700 transition">
+                API Key
+              </button>
+
+              <button onclick="resetChatRoom()" title="Bersihkan Percakapan"
+                class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 text-[#64748b] hover:text-rose-500 transition">
+                Reset Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Bar Opsional Input Gemini API Key -->
+          <div id="geminiApiKeyBar" class="hidden px-4 sm:px-6 py-2.5 bg-[#e0f2fe]/60 dark:bg-sky-950/50 border-b border-sky-200 dark:border-sky-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex-1 min-w-[220px]">
+              <input id="geminiApiKeyInput" type="password" placeholder="Masukkan Gemini API Key (AIza...) untuk AI generatif langsung di chat ini"
+                class="w-full bg-white dark:bg-slate-900 border border-sky-300 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-[#0f172a] dark:text-white focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="saveGeminiApiKey()" class="bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs px-3 py-1.5 rounded-xl transition">
+                Simpan Key
+              </button>
+              <button onclick="toggleGeminiKeyBar()" class="text-xs font-semibold text-[#64748b] px-2 py-1.5">Tutup</button>
+            </div>
+          </div>
+
+          <!-- Quick Action Chips: Voice Report per Periode -->
+          <div class="px-4 sm:px-6 py-2.5 border-b border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-[#0b1120] flex items-center gap-2 overflow-x-auto">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] whitespace-nowrap">Voice Report:</span>
+            <button onclick="triggerChatVoiceReport('realtime')"
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hover:bg-sky-200/80 dark:bg-sky-500/20 dark:text-sky-300 transition active:scale-95">
+              <span>Report Saat Ini + Suara</span>
+            </button>
+            <button onclick="triggerChatVoiceReport('daily')"
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#ffedd5] text-[#f97316] hover:bg-orange-200/80 dark:bg-orange-500/20 dark:text-orange-300 transition active:scale-95">
+              <span>Report Per Hari + Suara</span>
+            </button>
+            <button onclick="triggerChatVoiceReport('weekly')"
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
+              <span>Report Per Minggu + Suara</span>
+            </button>
+            <button onclick="triggerChatVoiceReport('monthly')"
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
+              <span>Report Per Bulan + Suara</span>
+            </button>
+          </div>
+
+          <!-- Area Pesan Room Chat -->
+          <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#f8fafc]/60 dark:bg-[#080d19]/60">
+            <!-- Pesan pembuka diisi otomatis oleh JS -->
+          </div>
+
+          <!-- Input Chat Bawah -->
+          <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 border-t border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900/95">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="triggerChatVoiceReport('realtime')" title="Bacakan Status Listrik Sekarang"
+                class="w-10 h-10 rounded-xl bg-[#e0f2fe] dark:bg-sky-500/20 text-[#0284c7] dark:text-sky-300 hover:bg-sky-200/70 flex items-center justify-center flex-shrink-0 transition active:scale-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+
+              <input id="chatUserInput" type="text" autocomplete="off"
+                placeholder="Tanya SmartWatt AI (misal: Analisis tagihan bulan ini, apakah aman dari jeglek MCB 4A?)..."
+                class="flex-1 bg-[#f8fafc] dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
+
+              <button type="submit"
+                class="bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 flex-shrink-0 transition active:scale-95">
+                <span>Kirim</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </main>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: HARDWARE & 3D DIGITAL TWIN (EXPLODED VIEW + BOM BALLOONS)   -->
       <!-- =================================================================== -->
       <main id="hardware3dView" class="hidden px-4 lg:px-0 pt-4 space-y-4">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
@@ -1199,7 +1232,7 @@
         <div class="space-y-2 pt-1">
           <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026, Universitas Pertamina.</p>
           <p>• <strong>Kapasitas MCB Kost:</strong> Batas arus MCB diatur default 4 A (900 VA) untuk memantau persentase kapasitas arus secara real-time.</p>
-          <p>• <strong>SmartWatt AI &amp; Voice Report:</strong> Menyediakan laporan suara otomatis dan analisis dasar periode Real-time, Harian, Mingguan, hingga Bulanan serta integrasi konsultasi Gemini / Google AI.</p>
+          <p>• <strong>SmartWatt AI Room Chat:</strong> Tab khusus ruang diskusi dan laporan suara otomatis (suara pria) yang menganalisis data pengukuran PZEM-004T secara langsung.</p>
           <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
         </div>
 
@@ -1280,11 +1313,10 @@
     let monthlyBudget = Number(localStorage.getItem("em_monthly_budget")) || 300000;
     let toastAlertsEnabled = localStorage.getItem("em_toast_alerts") !== "0";
     let newRowNotifyEnabled = localStorage.getItem("em_new_row_notify") !== "0";
+    let geminiApiKey = localStorage.getItem("em_gemini_key") || "";
+    let selectedMaleVoiceURI = localStorage.getItem("em_male_voice_uri") || "auto";
     let pollTimerId = null;
     let lastKnownUnix = 0;
-
-    let smartWattPeriod = "realtime";
-    let isSpeakingReport = false;
 
     let chart = null;
     let areaSeries = null;
@@ -1295,6 +1327,8 @@
 
     const alertCooldownMap = new Map();
     let alertHistory = JSON.parse(localStorage.getItem("em_alert_history") || "[]");
+    let chatMessages = [];
+    let chatInitialized = false;
 
     const animState = { cost: 0, watt: 0 };
 
@@ -1329,26 +1363,195 @@
     }
 
     // =========================================================================
-    // SMARTWATT AI & VOICE REPORT ENGINE
+    // SMARTWATT AI ROOM CHAT & MALE VOICE REPORT ENGINE
     // =========================================================================
-    document.querySelectorAll(".sw-period-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".sw-period-btn").forEach(b => {
-          b.className = "sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition";
-        });
-        btn.className = "sw-period-btn bg-white dark:bg-slate-800 text-[#0284c7] dark:text-sky-300 shadow-2xs font-bold px-2.5 py-1 rounded-lg transition";
-        smartWattPeriod = btn.dataset.swperiod;
-        updateSmartWattSummary();
-      });
-    });
+    function populateMaleVoiceOptions() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById("maleVoiceSelect");
+      if (!sel || voices.length === 0) return;
 
-    function buildSmartWattReportData() {
+      const maleHints = ["ardi", "andika", "male", "david", "mark", "guy", "daniel", "george", "rishi", "james", "ryan", "christopher", "eric", "steffan"];
+      const femaleHints = ["gadis", "damayanti", "female", "zira", "hazel", "susan", "jenny", "aria", "samantha", "victoria", "google bahasa indonesia"];
+
+      const sorted = [...voices].sort((a, b) => {
+        const aName = (a.name + " " + a.lang).toLowerCase();
+        const bName = (b.name + " " + b.lang).toLowerCase();
+        const aIsId = a.lang.toLowerCase().includes("id") ? 10 : 0;
+        const bIsId = b.lang.toLowerCase().includes("id") ? 10 : 0;
+        const aIsMale = maleHints.some(h => aName.includes(h)) ? 20 : 0;
+        const bIsMale = maleHints.some(h => bName.includes(h)) ? 20 : 0;
+        const aIsFemale = femaleHints.some(h => aName.includes(h)) ? -15 : 0;
+        const bIsFemale = femaleHints.some(h => bName.includes(h)) ? -15 : 0;
+        return (bIsId + bIsMale + bIsFemale) - (aIsId + aIsMale + aIsFemale);
+      });
+
+      sel.innerHTML = `<option value="auto">Otomatis (Suara Cowo)</option>` +
+        sorted.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+      sel.value = selectedMaleVoiceURI;
+    }
+
+    function onMaleVoiceChange() {
+      const sel = document.getElementById("maleVoiceSelect");
+      selectedMaleVoiceURI = sel ? sel.value : "auto";
+      localStorage.setItem("em_male_voice_uri", selectedMaleVoiceURI);
+      speakMaleText("Halo Deni, profil suara pria SmartWatt siap digunakan.");
+    }
+
+    function getBestMaleVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+
+      if (selectedMaleVoiceURI && selectedMaleVoiceURI !== "auto") {
+        const chosen = voices.find(v => v.voiceURI === selectedMaleVoiceURI);
+        if (chosen) return chosen;
+      }
+
+      const maleKeywords = ["ardi", "andika", "male", "guy", "david", "mark", "daniel", "george", "ryan", "christopher", "steffan"];
+      const femaleKeywords = ["gadis", "damayanti", "female", "zira", "hazel", "jenny", "aria", "samantha", "victoria"];
+
+      // 1. Cari suara pria Bahasa Indonesia (misal Microsoft Ardi / Andika)
+      let v = voices.find(voice =>
+        voice.lang.toLowerCase().includes("id") &&
+        maleKeywords.some(k => voice.name.toLowerCase().includes(k))
+      );
+      if (v) return v;
+
+      // 2. Cari suara Bahasa Indonesia yang bukan suara wanita standar
+      v = voices.find(voice =>
+        voice.lang.toLowerCase().includes("id") &&
+        !femaleKeywords.some(k => voice.name.toLowerCase().includes(k)) &&
+        !voice.name.toLowerCase().includes("google bahasa indonesia")
+      );
+      if (v) return v;
+
+      // 3. Cari suara pria bahasa lain yang natural (misal Microsoft Guy / David / Daniel)
+      v = voices.find(voice =>
+        maleKeywords.some(k => voice.name.toLowerCase().includes(k))
+      );
+      if (v) return v;
+
+      // 4. Fallback Bahasa Indonesia dengan pitch diturunkan agar terdengar lebih maskulin
+      return voices.find(voice => voice.lang.toLowerCase().includes("id")) || voices[0];
+    }
+
+    function speakMaleText(rawText) {
+      if (!("speechSynthesis" in window)) {
+        showSmartToast("warning", "Suara Tidak Didukung", "Browser ini tidak mendukung fitur Text-to-Speech.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const cleanText = rawText
+        .replace(/[*#_`~]/g, "")
+        .replace(/•/g, ",")
+        .replace(/\n+/g, ". ")
+        .trim();
+
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const maleVoice = getBestMaleVoice();
+      if (maleVoice) {
+        utter.voice = maleVoice;
+        utter.lang = maleVoice.lang || "id-ID";
+      } else {
+        utter.lang = "id-ID";
+      }
+
+      // Atur pitch agak rendah (0.86) supaya karakter suara terdengar tegas & cowo natural
+      const isExplicitMale = maleVoice && ["ardi", "andika", "male", "guy", "david", "mark", "daniel", "george", "ryan"].some(k => maleVoice.name.toLowerCase().includes(k));
+      utter.pitch = isExplicitMale ? 0.95 : 0.82;
+      utter.rate = 1.02;
+
+      const stopBtn = document.getElementById("btnGlobalStopVoice");
+      utter.onstart = () => {
+        if (stopBtn) { stopBtn.classList.remove("hidden"); stopBtn.classList.add("inline-flex"); }
+      };
+      utter.onend = () => {
+        if (stopBtn) { stopBtn.classList.add("hidden"); stopBtn.classList.remove("inline-flex"); }
+      };
+      utter.onerror = () => {
+        if (stopBtn) { stopBtn.classList.add("hidden"); stopBtn.classList.remove("inline-flex"); }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSmartWattVoice() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const stopBtn = document.getElementById("btnGlobalStopVoice");
+      if (stopBtn) { stopBtn.classList.add("hidden"); stopBtn.classList.remove("inline-flex"); }
+    }
+
+    function toggleGeminiKeyBar() {
+      const bar = document.getElementById("geminiApiKeyBar");
+      const inp = document.getElementById("geminiApiKeyInput");
+      if (inp) inp.value = geminiApiKey;
+      bar.classList.toggle("hidden");
+    }
+
+    function saveGeminiApiKey() {
+      const inp = document.getElementById("geminiApiKeyInput");
+      geminiApiKey = (inp ? inp.value : "").trim();
+      localStorage.setItem("em_gemini_key", geminiApiKey);
+      updateGeminiBadgeUI();
+      document.getElementById("geminiApiKeyBar").classList.add("hidden");
+      showSmartToast("success", "Gemini API Key Disimpan", geminiApiKey ? "Room chat kini terhubung langsung ke model Gemini API." : "API Key dihapus, menggunakan mode analisis pintar lokal.");
+    }
+
+    function updateGeminiBadgeUI() {
+      const badge = document.getElementById("geminiEngineBadge");
+      if (!badge) return;
+      if (geminiApiKey) {
+        badge.textContent = "Gemini 2.5 Flash Live";
+        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
+      } else {
+        badge.textContent = "SmartWatt Local AI";
+        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300";
+      }
+    }
+
+    function buildTelemetrySnapshotText(period = "realtime") {
+      if (rawLogs.length === 0) {
+        return "Data sensor PZEM-004T belum masuk.";
+      }
+      const latest = rawLogs[rawLogs.length - 1];
+      const ampPct = Math.round((latest.current / mcbLimitAmp) * 100);
+      const isOnline = ((Math.floor(Date.now() / 1000) - latest.unix) / 60) <= 10;
+
+      if (period === "realtime") {
+        return `Status: ${isOnline ? "Online" : "Offline"}, Tegangan: ${latest.voltage.toFixed(1)} V, Arus: ${latest.current.toFixed(2)} A (${ampPct}% dari batas MCB ${mcbLimitAmp} A), Daya Aktif: ${latest.power.toFixed(0)} W, Power Factor: ${latest.pf.toFixed(2)}, Frekuensi: ${latest.frequency.toFixed(1)} Hz, Energi Total: ${latest.energy.toFixed(2)} kWh.`;
+      }
+
+      const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
+      const periodNameMap = { daily: "24 Jam Terakhir (Per Hari)", weekly: "7 Hari Terakhir (Per Minggu)", monthly: "30 Hari Terakhir (Per Bulan)" };
+      const hrs = periodHoursMap[period] || 24;
+      const slice = rawLogs.filter(d => d.unix >= latest.unix - hrs * 3600);
+      const set = slice.length > 0 ? slice : rawLogs;
+
+      const avgV = set.reduce((s, d) => s + d.voltage, 0) / set.length;
+      const avgA = set.reduce((s, d) => s + d.current, 0) / set.length;
+      const avgW = set.reduce((s, d) => s + d.power, 0) / set.length;
+      const peakW = Math.max(...set.map(d => d.power));
+      const deltaKwh = Math.max(0, set[set.length - 1].energy - set[0].energy);
+
+      const firstCost = set[0].sheet_cost;
+      const lastCost = set[set.length - 1].sheet_cost;
+      const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
+      const costVal = isCum ? (lastCost - firstCost) : (lastCost === firstCost ? lastCost : set.reduce((a, b) => a + b.sheet_cost, 0));
+
+      const actualDays = Math.max(1, (set[set.length - 1].unix - set[0].unix) / 86400);
+      const est30Cost = (costVal / actualDays) * 30;
+
+      return `Periode ${periodNameMap[period]}: Rata-rata Tegangan ${avgV.toFixed(1)} V, Rata-rata Arus ${avgA.toFixed(2)} A, Rata-rata Daya ${avgW.toFixed(0)} W, Beban Puncak ${peakW.toFixed(0)} W, Konsumsi Energi ${deltaKwh.toFixed(3)} kWh, Biaya Periode Rp ${Math.round(costVal).toLocaleString("id-ID")}, Proyeksi 30 Hari Rp ${Math.round(est30Cost).toLocaleString("id-ID")} (Target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}).`;
+    }
+
+    function generateSmartLocalReply(userPrompt, period = "realtime") {
       if (rawLogs.length === 0) {
         return {
-          title: "Belum Ada Data",
-          displayText: "Data sensor PZEM-004T belum tersedia. Silakan tunggu sinkronisasi.",
-          speechText: "Data sensor belum tersedia. Silakan tunggu proses sinkronisasi selesai.",
-          promptContext: "Sistem WattSense belum menerima data sensor."
+          text: "Halo Deni! Saat ini data sensor PZEM-004T belum terbaca. Coba klik tombol Refresh di kanan atas lalu tanyakan lagi ya.",
+          speech: "Halo Deni! Saat ini data sensor belum terbaca. Coba klik tombol refresh di kanan atas lalu tanyakan lagi ya."
         };
       }
 
@@ -1356,157 +1559,233 @@
       const ampPct = Math.round((latest.current / mcbLimitAmp) * 100);
       const isOnline = ((Math.floor(Date.now() / 1000) - latest.unix) / 60) <= 10;
 
-      if (smartWattPeriod === "realtime") {
-        const voltNote = latest.voltage < 198
-          ? "Tegangan terdeteksi rendah di bawah standar 198 volt."
-          : latest.voltage > 231
-            ? "Tegangan terdeteksi tinggi di atas batas 231 volt."
-            : "Tegangan berada dalam rentang normal standar SPLN.";
-        const loadNote = ampPct >= 80
-          ? `Peringatan, arus sudah memakai ${ampPct} persen kapasitas MCB ${mcbLimitAmp} ampere, hindari menyalakan perangkat daya besar bersamaan.`
-          : ampPct >= 50
-            ? `Beban sedang, arus terpakai ${ampPct} persen dari batas MCB ${mcbLimitAmp} ampere.`
-            : `Beban ringan dan aman, baru terpakai ${ampPct} persen dari kapasitas MCB ${mcbLimitAmp} ampere.`;
-        const pfNote = latest.pf >= 0.85
-          ? `Faktor daya sangat efisien sebesar ${latest.pf.toFixed(2)}.`
-          : `Faktor daya terukur ${latest.pf.toFixed(2)}, terdapat beban induktif yang cukup terasa.`;
+      if (period !== "realtime") {
+        const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
+        const periodTitleMap = { daily: "Harian (24 Jam)", weekly: "Mingguan (7 Hari)", monthly: "Bulanan (30 Hari)" };
+        const hrs = periodHoursMap[period] || 24;
+        const slice = rawLogs.filter(d => d.unix >= latest.unix - hrs * 3600);
+        const set = slice.length > 0 ? slice : rawLogs;
 
-        const displayText = `Status Perangkat: ${isOnline ? "Online" : "Offline"}. Tegangan saat ini ${latest.voltage.toFixed(1)} V, Arus ${latest.current.toFixed(2)} A (${ampPct}% terpakai dari batas ${mcbLimitAmp} A), Daya Aktif ${latest.power.toFixed(0)} W, dan Frekuensi ${latest.frequency.toFixed(1)} Hz. Analisis: ${voltNote} ${loadNote} ${pfNote}`;
-        const speechText = `Laporan SmartWatt kondisi saat ini untuk Kost Deni. Status sistem ${isOnline ? "online" : "offline"}. Tegangan terukur ${latest.voltage.toFixed(1)} volt, arus ${latest.current.toFixed(2)} ampere atau ${ampPct} persen dari batas MCB ${mcbLimitAmp} ampere, dengan daya aktif ${Math.round(latest.power)} watt. Analisis singkat: ${voltNote} ${loadNote} ${pfNote}`;
+        const avgV = set.reduce((s, d) => s + d.voltage, 0) / set.length;
+        const avgA = set.reduce((s, d) => s + d.current, 0) / set.length;
+        const avgW = set.reduce((s, d) => s + d.power, 0) / set.length;
+        const peakW = Math.max(...set.map(d => d.power));
+        const deltaKwh = Math.max(0, set[set.length - 1].energy - set[0].energy);
+        const firstCost = set[0].sheet_cost;
+        const lastCost = set[set.length - 1].sheet_cost;
+        const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
+        const costVal = isCum ? (lastCost - firstCost) : (lastCost === firstCost ? lastCost : set.reduce((a, b) => a + b.sheet_cost, 0));
+        const actualDays = Math.max(1, (set[set.length - 1].unix - set[0].unix) / 86400);
+        const est30Cost = (costVal / actualDays) * 30;
 
-        return {
-          title: "Ringkasan & Analisis (Saat Ini)",
-          displayText,
-          speechText,
-          promptContext: `Data Real-time Kost Deni (MCB ${mcbLimitAmp}A / ${mcbLimitWatt}W): Tegangan=${latest.voltage.toFixed(1)}V, Arus=${latest.current.toFixed(2)}A (${ampPct}% MCB), Daya=${latest.power.toFixed(0)}W, PF=${latest.pf.toFixed(2)}, Frekuensi=${latest.frequency.toFixed(1)}Hz, Total Energi=${latest.energy.toFixed(2)}kWh.`
-        };
+        const budgetAdvice = est30Cost > monthlyBudget
+          ? `Proyeksi bulanan sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} agak melebihi target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}. Sebaiknya kurangi pemakaian pemanas air atau perangkat watt tinggi pada malam hari.`
+          : `Proyeksi bulanan sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} masih sangat aman di bawah target anggaran Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}.`;
+
+        const text = `📊 **Laporan Kelistrikan ${periodTitleMap[period]} — Kost Deni**\n\n• **Tegangan Rata-rata:** ${avgV.toFixed(1)} V\n• **Arus Rata-rata:** ${avgA.toFixed(2)} A (Batas MCB ${mcbLimitAmp} A)\n• **Daya Rata-rata / Puncak:** ${avgW.toFixed(0)} W / ${peakW.toFixed(0)} W\n• **Total Energi:** ${deltaKwh.toFixed(3)} kWh\n• **Estimasi Biaya:** Rp ${Math.round(costVal).toLocaleString("id-ID")}\n\n💡 **Analisis:** ${budgetAdvice}`;
+        const speech = `Laporan kelistrikan periode ${periodTitleMap[period]} untuk Kost Deni. Rata-rata tegangan ${avgV.toFixed(1)} volt, arus rata-rata ${avgA.toFixed(2)} ampere, daya rata-rata ${Math.round(avgW)} watt dengan beban puncak ${Math.round(peakW)} watt. Total energi ${deltaKwh.toFixed(2)} kilowatt hour dan biaya ${Math.round(costVal)} rupiah. ${budgetAdvice}`;
+        return { text, speech };
       }
 
-      const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
-      const periodLabelMap = { daily: "Per Hari (24 Jam)", weekly: "Per Minggu (7 Hari)", monthly: "Per Bulan (30 Hari)" };
-      const hours = periodHoursMap[smartWattPeriod] || 24;
-      const cutoff = latest.unix - hours * 3600;
-      const slice = rawLogs.filter(d => d.unix >= cutoff);
-      const dataSet = slice.length > 0 ? slice : rawLogs;
+      const loadAdvice = ampPct >= 80
+        ? `Perhatian, beban arus sudah mencapai ${ampPct}% dari batas MCB ${mcbLimitAmp} A. Hindari menyalakan perangkat daya besar bersamaan supaya MCB tidak trip.`
+        : ampPct >= 50
+          ? `Pemakaian arus berada di level menengah (${ampPct}% dari kapasitas MCB ${mcbLimitAmp} A) dan masih terkendali.`
+          : `Kapasitas listrik sangat longgar, baru terpakai ${ampPct}% dari batas MCB ${mcbLimitAmp} A.`;
 
-      const avgV = dataSet.reduce((s, d) => s + d.voltage, 0) / dataSet.length;
-      const avgA = dataSet.reduce((s, d) => s + d.current, 0) / dataSet.length;
-      const avgW = dataSet.reduce((s, d) => s + d.power, 0) / dataSet.length;
-      const peakW = Math.max(...dataSet.map(d => d.power));
-      const deltaKwh = Math.max(0, dataSet[dataSet.length - 1].energy - dataSet[0].energy);
+      const voltAdvice = (latest.voltage < 198 || latest.voltage > 231)
+        ? `Tegangan ${latest.voltage.toFixed(1)} V berada di luar rentang ideal SPLN (198–231 V).`
+        : `Tegangan ${latest.voltage.toFixed(1)} V stabil dalam batas standar PLN.`;
 
-      const firstCost = dataSet[0].sheet_cost;
-      const lastCost = dataSet[dataSet.length - 1].sheet_cost;
-      const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
-      const periodCost = isCum
-        ? (lastCost - firstCost)
-        : (lastCost === firstCost ? lastCost : dataSet.reduce((acc, r) => acc + r.sheet_cost, 0));
-
-      const actualDays = Math.max(1, (dataSet[dataSet.length - 1].unix - dataSet[0].unix) / 86400);
-      const est30DaysCost = (periodCost / actualDays) * 30;
-      const budgetStatus = est30DaysCost > monthlyBudget
-        ? `Proyeksi bulanan sekitar Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")} berpotensi melampaui target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}. Disarankan mengurangi pemakaian perangkat pemanas atau pendingin di jam puncak.`
-        : `Proyeksi bulanan sekitar Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")} masih aman di bawah target anggaran Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}.`;
-
-      const displayText = `Periode ${periodLabelMap[smartWattPeriod]}: Rata-rata Tegangan ${avgV.toFixed(1)} V, Rata-rata Arus ${avgA.toFixed(2)} A, Rata-rata Daya ${avgW.toFixed(0)} W (Puncak ${peakW.toFixed(0)} W), Konsumsi Energi ${deltaKwh.toFixed(3)} kWh dengan Biaya Rp ${Math.round(periodCost).toLocaleString("id-ID")}. Analisis: ${budgetStatus}`;
-      const speechText = `Laporan SmartWatt periode ${periodLabelMap[smartWattPeriod]} untuk Kost Deni. Rata-rata tegangan ${avgV.toFixed(1)} volt, arus rata-rata ${avgA.toFixed(2)} ampere, daya rata-rata ${Math.round(avgW)} watt dengan beban puncak mencapai ${Math.round(peakW)} watt. Total energi terpakai ${deltaKwh.toFixed(2)} kilowatt hour dengan estimasi biaya ${Math.round(periodCost)} rupiah. Analisis dasar: ${budgetStatus}`;
-
-      return {
-        title: `Ringkasan & Analisis (${periodLabelMap[smartWattPeriod]})`,
-        displayText,
-        speechText,
-        promptContext: `Data Periode ${periodLabelMap[smartWattPeriod]} Kost Deni: Rata-rata V=${avgV.toFixed(1)}V, Rata-rata I=${avgA.toFixed(2)}A, Rata-rata P=${avgW.toFixed(0)}W, Peak P=${peakW.toFixed(0)}W, Energi=${deltaKwh.toFixed(3)}kWh, Biaya=Rp ${Math.round(periodCost).toLocaleString("id-ID")}, Proyeksi 30 hari=Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")}.`
-      };
-    }
-
-    function updateSmartWattSummary() {
-      const report = buildSmartWattReportData();
-      const headerEl = document.getElementById("swReportHeader");
-      const textEl = document.getElementById("swAnalysisText");
-      if (headerEl) headerEl.textContent = report.title;
-      if (textEl) textEl.textContent = report.displayText;
-    }
-
-    function speakSmartWattReport() {
-      if (!("speechSynthesis" in window)) {
-        showSmartToast("warning", "Browser Tidak Mendukung Suara", "Fitur Text-to-Speech tidak tersedia di browser ini.");
-        return;
+      const qLower = userPrompt.toLowerCase();
+      let extraAnswer = "";
+      if (qLower.includes("hemat") || qLower.includes("tips") || qLower.includes("tagihan")) {
+        extraAnswer = "\n\n**Saran Penghematan:** Cabut charger atau perangkat standby saat keluar kamar, serta gunakan timer pada pendingin atau pemanas ruangan.";
+      } else if (qLower.includes("jeglek") || qLower.includes("mcb") || qLower.includes("kuat")) {
+        const sisaWatt = Math.max(0, mcbLimitWatt - latest.power);
+        extraAnswer = `\n\n**Sisa Kapasitas Daya:** Masih tersedia sekitar **${Math.round(sisaWatt)} Watt** sebelum menyentuh batas maksimal MCB ${mcbLimitAmp} A (${mcbLimitWatt} W).`;
       }
 
-      window.speechSynthesis.cancel();
-      const report = buildSmartWattReportData();
-      const utterance = new SpeechSynthesisUtterance(report.speechText);
-      utterance.lang = "id-ID";
-      utterance.rate = 1.0;
-      utterance.pitch = 1.02;
-
-      const voices = window.speechSynthesis.getVoices();
-      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("id"));
-      if (idVoice) utterance.voice = idVoice;
-
-      const waveEl = document.getElementById("voiceWaveIndicator");
-      const stopBtn = document.getElementById("btnStopVoice");
-      const speakLabel = document.getElementById("btnSpeakLabel");
-
-      utterance.onstart = () => {
-        isSpeakingReport = true;
-        if (waveEl) { waveEl.classList.remove("hidden"); waveEl.classList.add("flex"); }
-        if (stopBtn) stopBtn.classList.remove("hidden");
-        if (speakLabel) speakLabel.textContent = "Membacakan Laporan...";
-      };
-
-      const resetVoiceUI = () => {
-        isSpeakingReport = false;
-        if (waveEl) { waveEl.classList.add("hidden"); waveEl.classList.remove("flex"); }
-        if (stopBtn) stopBtn.classList.add("hidden");
-        if (speakLabel) speakLabel.textContent = "Bacakan Report & Analisis";
-      };
-
-      utterance.onend = resetVoiceUI;
-      utterance.onerror = resetVoiceUI;
-
-      window.speechSynthesis.speak(utterance);
+      const text = `⚡ **Status & Analisis Real-Time Kost Deni**\n\n• **Koneksi Node:** ${isOnline ? "Online (Aktif)" : "Offline (Terputus)"}\n• **Tegangan & Frekuensi:** ${latest.voltage.toFixed(1)} V | ${latest.frequency.toFixed(1)} Hz\n• **Arus & Beban MCB:** ${latest.current.toFixed(2)} A (${ampPct}% dari ${mcbLimitAmp} A)\n• **Daya Aktif & PF:** ${latest.power.toFixed(0)} W | PF ${latest.pf.toFixed(2)}\n\n💡 **Analisis:** ${voltAdvice} ${loadAdvice}${extraAnswer}`;
+      const speech = `Laporan real-time SmartWatt untuk Kost Deni. Status perangkat ${isOnline ? "online" : "offline"}. Tegangan ${latest.voltage.toFixed(1)} volt, arus ${latest.current.toFixed(2)} ampere, daya aktif ${Math.round(latest.power)} watt dengan faktor daya ${latest.pf.toFixed(2)}. ${voltAdvice} ${loadAdvice}`;
+      return { text, speech };
     }
 
-    function stopSmartWattVoice() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      isSpeakingReport = false;
-      const waveEl = document.getElementById("voiceWaveIndicator");
-      const stopBtn = document.getElementById("btnStopVoice");
-      const speakLabel = document.getElementById("btnSpeakLabel");
-      if (waveEl) { waveEl.classList.add("hidden"); waveEl.classList.remove("flex"); }
-      if (stopBtn) stopBtn.classList.add("hidden");
-      if (speakLabel) speakLabel.textContent = "Bacakan Report & Analisis";
-    }
+    async function callGeminiGenerativeAPI(userPrompt) {
+      if (!geminiApiKey) return null;
+      const contextData = buildTelemetrySnapshotText("realtime") + " | " + buildTelemetrySnapshotText("daily");
+      const systemInstruction = `Kamu adalah SmartWatt AI, asisten cerdas monitoring listrik untuk Kost Deni (MCB ${mcbLimitAmp} A / ${mcbLimitWatt} W). Jawab dalam Bahasa Indonesia yang ramah, ringkas, informatif, dan langsung ke inti berdasarkan data telemetri nyata berikut: ${contextData}`;
 
-    function copySmartWattPrompt() {
-      const report = buildSmartWattReportData();
-      const fullText = `[WattSense SmartWatt Report]\n${report.displayText}`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(fullText);
-        showSmartToast("success", "Laporan Disalin", "Ringkasan analisis berhasil disalin ke clipboard.");
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              role: "user",
+              parts: [{ text: `${systemInstruction}\n\nPertanyaan pengguna: ${userPrompt}` }]
+            }]
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        return replyText || null;
+      } catch (e) {
+        return null;
       }
     }
 
-    function askExternalAI(provider) {
-      const report = buildSmartWattReportData();
-      const userQ = document.getElementById("smartWattQuestionInput").value.trim()
-        || "Berikan analisis efisiensi listrik, penyebab beban puncak, dan tips penghematan untuk data kost saya ini.";
-      const fullPrompt = `Saya menggunakan sistem monitoring listrik WattSense (PZEM-004T) di kost dengan batas MCB ${mcbLimitAmp} A (${mcbLimitWatt} W). Berikut data pengukuran saya:\n${report.promptContext}\n\nPertanyaan saya: ${userQ}`;
+    function formatChatMarkdown(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+    }
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(fullPrompt).catch(() => {});
-      }
+    function appendChatBubble(sender, text, autoSpeak = false) {
+      const container = document.getElementById("chatMessagesContainer");
+      if (!container) return;
 
-      if (provider === "gemini") {
-        showSmartToast("info", "Membuka Gemini AI", "Prompt & data telemetri otomatis disalin — tinggal tempel (Ctrl+V) jika diperlukan.");
-        window.open("https://gemini.google.com/app", "_blank", "noopener");
+      const msgId = "msg_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+      chatMessages.push({ id: msgId, sender, text });
+
+      const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const wrapper = document.createElement("div");
+
+      if (sender === "user") {
+        wrapper.className = "flex justify-end animate-fade-up";
+        wrapper.innerHTML = `
+          <div class="max-w-[85%] sm:max-w-[72%] rounded-2xl rounded-tr-sm bg-[#0284c7] text-white px-4 py-3 shadow-xs">
+            <div class="text-xs sm:text-[13px] leading-relaxed">${formatChatMarkdown(text)}</div>
+            <div class="text-[10px] text-sky-100/80 text-right mt-1 tabular-nums">${timeStr}</div>
+          </div>
+        `;
       } else {
-        const googleAiUrl = `https://www.google.com/search?udm=50&q=${encodeURIComponent(fullPrompt)}`;
-        window.open(googleAiUrl, "_blank", "noopener");
+        wrapper.className = "flex items-start gap-2.5 animate-fade-up";
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white font-extrabold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5 shadow-2xs">
+            AI
+          </div>
+          <div class="max-w-[88%] sm:max-w-[78%] rounded-2xl rounded-tl-sm bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 px-4 py-3 shadow-2xs space-y-2">
+            <div class="text-xs sm:text-[13px] text-[#0f172a] dark:text-slate-100 leading-relaxed">${formatChatMarkdown(text)}</div>
+            <div class="pt-2 border-t border-[#f1f5f9] dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="speakMessageById('${msgId}')"
+                class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0284c7] dark:text-sky-400 hover:underline">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span>Putar Voice Report (Suara Cowo)</span>
+              </button>
+              <span class="text-[10px] text-[#64748b] tabular-nums">${timeStr}</span>
+            </div>
+          </div>
+        `;
       }
+
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+
+      if (autoSpeak && sender === "ai") {
+        speakMaleText(text);
+      }
+    }
+
+    function speakMessageById(msgId) {
+      const found = chatMessages.find(m => m.id === msgId);
+      if (found) {
+        speakMaleText(found.text);
+      }
+    }
+
+    function showTypingIndicator() {
+      const container = document.getElementById("chatMessagesContainer");
+      if (!container) return;
+      const el = document.createElement("div");
+      el.id = "aiTypingBubble";
+      el.className = "flex items-center gap-2.5";
+      el.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">
+          AI
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-800 px-4 py-3 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#0284c7] typing-dot" style="animation-delay:0s"></span>
+          <span class="w-2 h-2 rounded-full bg-[#0284c7] typing-dot" style="animation-delay:0.2s"></span>
+          <span class="w-2 h-2 rounded-full bg-[#0284c7] typing-dot" style="animation-delay:0.4s"></span>
+        </div>
+      `;
+      container.appendChild(el);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      const el = document.getElementById("aiTypingBubble");
+      if (el) el.remove();
+    }
+
+    function initSmartWattChatRoom() {
+      if (chatInitialized) return;
+      chatInitialized = true;
+      const introText = "Halo Deni! Saya **SmartWatt AI**, asisten kelistrikan Kost Deni.\n\nKamu bisa menanyakan kondisi daya, kapasitas MCB **4 A**, prediksi biaya bulanan, atau langsung klik tombol **Voice Report** di atas untuk mendengarkan laporan & analisis dengan suara pria.";
+      appendChatBubble("ai", introText, false);
+    }
+
+    function resetChatRoom() {
+      const container = document.getElementById("chatMessagesContainer");
+      if (container) container.innerHTML = "";
+      chatMessages = [];
+      chatInitialized = false;
+      stopSmartWattVoice();
+      initSmartWattChatRoom();
+    }
+
+    async function triggerChatVoiceReport(period) {
+      const labelMap = {
+        realtime: "Buatkan Voice Report & analisis kondisi listrik saat ini.",
+        daily: "Buatkan Voice Report & analisis pemakaian listrik hari ini (24 jam).",
+        weekly: "Buatkan Voice Report & analisis pemakaian listrik minggu ini (7 hari).",
+        monthly: "Buatkan Voice Report & analisis pemakaian listrik bulan ini (30 hari)."
+      };
+      const userText = labelMap[period] || labelMap.realtime;
+      appendChatBubble("user", userText, false);
+      showTypingIndicator();
+
+      const localResult = generateSmartLocalReply(userText, period);
+      let finalReply = localResult.text;
+
+      if (geminiApiKey) {
+        const snapshot = buildTelemetrySnapshotText(period);
+        const aiText = await callGeminiGenerativeAPI(`Buat laporan singkat dan analisis kelistrikan berdasarkan data ini: ${snapshot}`);
+        if (aiText) finalReply = aiText;
+      }
+
+      hideTypingIndicator();
+      appendChatBubble("ai", finalReply, true);
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatUserInput");
+      const text = (input ? input.value : "").trim();
+      if (!text) return;
+
+      input.value = "";
+      appendChatBubble("user", text, false);
+      showTypingIndicator();
+
+      let reply = null;
+      if (geminiApiKey) {
+        reply = await callGeminiGenerativeAPI(text);
+      }
+      if (!reply) {
+        reply = generateSmartLocalReply(text, "realtime").text;
+      }
+
+      hideTypingIndicator();
+      appendChatBubble("ai", reply, true);
     }
 
     // =========================================================================
@@ -1691,35 +1970,7 @@
       el.classList.add("animate-fade-up");
     }
 
-    function switchView(viewName) {
-      const dashView = document.getElementById("dashboardView");
-      const hwView = document.getElementById("hardware3dView");
-      const topDash = document.getElementById("topTabDashboard");
-      const topHw = document.getElementById("topTabHardware");
-
-      if (viewName === "hardware3d") {
-        dashView.classList.add("hidden");
-        hwView.classList.remove("hidden");
-        replayFade(hwView);
-
-        if (topDash && topHw) {
-          topDash.className = "px-3 py-1 rounded-lg text-xs font-semibold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition";
-          topHw.className = "px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#0284c7] dark:text-sky-300 shadow-2xs transition";
-        }
-        initOrResize3DScene();
-      } else {
-        hwView.classList.add("hidden");
-        dashView.classList.remove("hidden");
-        replayFade(dashView);
-
-        if (topDash && topHw) {
-          topHw.className = "px-3 py-1 rounded-lg text-xs font-semibold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition";
-          topDash.className = "px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#0284c7] dark:text-sky-300 shadow-2xs transition";
-        }
-      }
-    }
-
-    function navigateMenu(menuKey, btnEl) {
+    function setActiveSidebarItem(btnEl) {
       document.querySelectorAll(".nav-item").forEach(el => {
         el.classList.remove("bg-white/15", "text-white", "font-semibold", "shadow-xs");
         el.classList.add("text-sky-100/80", "font-medium");
@@ -1728,16 +1979,63 @@
         btnEl.classList.remove("text-sky-100/80", "font-medium");
         btnEl.classList.add("bg-white/15", "text-white", "font-semibold", "shadow-xs");
       }
+    }
 
+    function switchView(viewName) {
+      const dashView = document.getElementById("dashboardView");
+      const swView = document.getElementById("smartwattView");
+      const hwView = document.getElementById("hardware3dView");
+
+      const topDash = document.getElementById("topTabDashboard");
+      const topSw = document.getElementById("topTabSmartWatt");
+      const topHw = document.getElementById("topTabHardware");
+
+      dashView.classList.add("hidden");
+      swView.classList.add("hidden");
+      hwView.classList.add("hidden");
+
+      const inactiveTabClass = "px-3 py-1 rounded-lg text-xs font-semibold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition";
+      const activeTabClass = "px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-[#0284c7] dark:text-sky-300 shadow-2xs transition";
+
+      if (topDash) topDash.className = inactiveTabClass;
+      if (topSw) topSw.className = inactiveTabClass;
+      if (topHw) topHw.className = inactiveTabClass;
+
+      if (viewName === "smartwatt") {
+        swView.classList.remove("hidden");
+        replayFade(swView);
+        if (topSw) topSw.className = activeTabClass;
+        setActiveSidebarItem(document.getElementById("navBtnSmartWatt"));
+        initSmartWattChatRoom();
+      } else if (viewName === "hardware3d") {
+        hwView.classList.remove("hidden");
+        replayFade(hwView);
+        if (topHw) topHw.className = activeTabClass;
+        setActiveSidebarItem(document.getElementById("navBtnHardware"));
+        initOrResize3DScene();
+      } else {
+        dashView.classList.remove("hidden");
+        replayFade(dashView);
+        if (topDash) topDash.className = activeTabClass;
+        setActiveSidebarItem(document.getElementById("navBtnDashboard"));
+      }
+    }
+
+    function navigateMenu(menuKey, btnEl) {
+      if (btnEl) setActiveSidebarItem(btnEl);
       if (window.innerWidth < 1024) toggleMobileSidebar(false);
 
       if (menuKey === "dashboard") {
         switchView("dashboard");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (menuKey === "smartwatt") {
+        switchView("smartwatt");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (menuKey === "trends") {
         switchView("dashboard");
+        setActiveSidebarItem(btnEl);
         setTimeout(() => {
-          document.getElementById("sectionSmartWatt").scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("sectionChart").scrollIntoView({ behavior: "smooth", block: "center" });
         }, 60);
       } else if (menuKey === "hardware3d") {
         switchView("hardware3d");
@@ -3053,10 +3351,8 @@
       gaugeEl.style.strokeDashoffset = offset.toFixed(1);
       document.getElementById("gaugePercentText").textContent = `${Math.round(loadRatio * 100)}% MCB`;
 
-      // Animasi aliran listrik otomatis berhenti jika sistem offline
       updateSutmFlowAnimation(latest, isOnline);
       renderHeatmap();
-      updateSmartWattSummary();
 
       const alerts = [];
       if (!isOnline) {
@@ -3129,7 +3425,6 @@
       document.getElementById("cardVolt").textContent = `${latest.voltage.toFixed(1)} V`;
       document.getElementById("cardVoltSub").textContent = "Min 198 V • Max 231 V (SPLN 1:1978)";
 
-      // Keterangan Arus sesuai MCB Kost (4 A)
       const ampPercent = Math.round(ampRatio * 100);
       const currSubEl = document.getElementById("cardCurrSub");
       document.getElementById("cardCurr").textContent = `${latest.current.toFixed(2)} A`;
@@ -3147,7 +3442,6 @@
       document.getElementById("cardTotalKwh").textContent = `${latest.energy.toFixed(2)} kWh`;
       document.getElementById("cardDailyAvg").textContent = `~ ${dailyAvgKwh.toFixed(2)} kWh / hari`;
 
-      // UPDATE KARTU DAYA AKTIF & FREKUENSI
       document.getElementById("cardActivePower").textContent = `${latest.power.toFixed(1)} W`;
       document.getElementById("cardActivePowerSub").textContent = `${Math.round(loadRatio * 100)}% Kapasitas MCB (${mcbLimitWatt} W)`;
       document.getElementById("cardFrequency").textContent = `${latest.frequency.toFixed(1)} Hz`;
@@ -3340,9 +3634,13 @@
     }
 
     if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+      populateMaleVoiceOptions();
+      window.speechSynthesis.onvoiceschanged = () => {
+        populateMaleVoiceOptions();
+      };
     }
 
+    updateGeminiBadgeUI();
     initChart();
     applyTheme(initialTheme);
     updatePushButtonUI();
