@@ -59,7 +59,6 @@
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Sidebar Tema Biru Sky-Slate Clean */
     .sidebar-sky {
       background: linear-gradient(180deg, #0369a1 0%, #0284c7 48%, #0f172a 100%);
       box-shadow:
@@ -74,7 +73,6 @@
         inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Card Bersih Putih (#ffffff) dengan Border Lembut (#e2e8f0) */
     .clean-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -94,7 +92,6 @@
       border-color: rgba(56, 189, 248, 0.35);
     }
 
-    /* Hero Card Biru Terang ke Slate Gelap */
     .hero-sky-gradient {
       background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #0ea5e9 100%);
       box-shadow:
@@ -146,7 +143,6 @@
     }
     #hardware3dCanvasContainer canvas:active { cursor: grabbing; }
 
-    /* Animasi Aliran Listrik SUTM */
     .sutm-canvas {
       width: 100%;
       height: 175px;
@@ -167,14 +163,6 @@
       to { stroke-dashoffset: -40; }
     }
 
-    /* Animasi Gelombang Suara & Typing SmartWatt */
-    .voice-wave-bar {
-      animation: soundWave 0.6s ease-in-out infinite alternate;
-    }
-    @keyframes soundWave {
-      0% { transform: scaleY(0.35); }
-      100% { transform: scaleY(1); }
-    }
     .typing-dot {
       animation: typingBounce 1.2s infinite ease-in-out;
     }
@@ -832,10 +820,10 @@
                 <div class="flex items-center gap-2">
                   <h2 class="font-extrabold text-sm sm:text-base text-[#0f172a] dark:text-white">SmartWatt AI Assistant</h2>
                   <span id="geminiEngineBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300">
-                    Gemini Ready
+                    SmartWatt Smart Q&amp;A
                   </span>
                 </div>
-                <p class="text-[11px] text-[#64748b] dark:text-slate-400">Room Chat Analisis Energi &amp; Voice Report (Suara Pria)</p>
+                <p class="text-[11px] text-[#64748b] dark:text-slate-400">Room Chat Tanya Jawab &amp; Voice Report (Suara Pria)</p>
               </div>
             </div>
 
@@ -844,7 +832,7 @@
               <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-2.5 py-1.5">
                 <span class="text-[10px] font-bold text-[#64748b] dark:text-slate-400">Suara:</span>
                 <select id="maleVoiceSelect" onchange="onMaleVoiceChange()" class="bg-transparent text-[11px] font-bold text-[#0f172a] dark:text-white focus:outline-none max-w-[160px] truncate">
-                  <option value="auto">Otomatis (Pria / Cowo)</option>
+                  <option value="auto">Otomatis (Suara Cowo)</option>
                 </select>
               </div>
 
@@ -879,24 +867,24 @@
             </div>
           </div>
 
-          <!-- Quick Action Chips: Voice Report per Periode -->
+          <!-- Quick Action Chips: Real-Time, Daily, Weekly, Monthly -->
           <div class="px-4 sm:px-6 py-2.5 border-b border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-[#0b1120] flex items-center gap-2 overflow-x-auto">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] whitespace-nowrap">Voice Report:</span>
             <button onclick="triggerChatVoiceReport('realtime')"
-              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hover:bg-sky-200/80 dark:bg-sky-500/20 dark:text-sky-300 transition active:scale-95">
-              <span>Report Saat Ini + Suara</span>
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-[#e0f2fe] text-[#0284c7] hover:bg-sky-200/80 dark:bg-sky-500/20 dark:text-sky-300 transition active:scale-95">
+              <span>Real-Time</span>
             </button>
             <button onclick="triggerChatVoiceReport('daily')"
-              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full bg-[#ffedd5] text-[#f97316] hover:bg-orange-200/80 dark:bg-orange-500/20 dark:text-orange-300 transition active:scale-95">
-              <span>Report Per Hari + Suara</span>
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-[#ffedd5] text-[#f97316] hover:bg-orange-200/80 dark:bg-orange-500/20 dark:text-orange-300 transition active:scale-95">
+              <span>Daily</span>
             </button>
             <button onclick="triggerChatVoiceReport('weekly')"
-              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
-              <span>Report Per Minggu + Suara</span>
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3.5 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
+              <span>Weekly</span>
             </button>
             <button onclick="triggerChatVoiceReport('monthly')"
-              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
-              <span>Report Per Bulan + Suara</span>
+              class="whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-semibold px-3.5 py-1.5 rounded-full bg-[#f1f5f9] text-[#0f172a] hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition active:scale-95">
+              <span>Monthly</span>
             </button>
           </div>
 
@@ -908,7 +896,7 @@
           <!-- Input Chat Bawah -->
           <form onsubmit="handleChatSubmit(event)" class="p-3 sm:p-4 border-t border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900/95">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="triggerChatVoiceReport('realtime')" title="Bacakan Status Listrik Sekarang"
+              <button type="button" onclick="triggerChatVoiceReport('realtime')" title="Voice Report Real-Time"
                 class="w-10 h-10 rounded-xl bg-[#e0f2fe] dark:bg-sky-500/20 text-[#0284c7] dark:text-sky-300 hover:bg-sky-200/70 flex items-center justify-center flex-shrink-0 transition active:scale-90">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -918,7 +906,7 @@
               </button>
 
               <input id="chatUserInput" type="text" autocomplete="off"
-                placeholder="Tanya SmartWatt AI (misal: Analisis tagihan bulan ini, apakah aman dari jeglek MCB 4A?)..."
+                placeholder="Tanya apa saja soal kelistrikan kost (misal: Kenapa tegangan tidak 220 V? Apakah aman dari jeglek MCB 4A?)..."
                 class="flex-1 bg-[#f8fafc] dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
 
               <button type="submit"
@@ -1190,8 +1178,6 @@
       </div>
 
       <div class="overflow-y-auto space-y-4 pr-1 text-xs text-[#64748b] dark:text-slate-300 leading-relaxed">
-        
-        <!-- Kartu Foto & Anggota Tim Pengembang -->
         <div class="rounded-2xl bg-[#f8fafc] dark:bg-slate-900/90 border border-[#e2e8f0] dark:border-slate-800 p-3.5 space-y-3">
           <div class="relative rounded-xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 aspect-[16/10] bg-slate-200 dark:bg-slate-800">
             <img src="tim-kelompok11.jpg" alt="Tim Pengembang Kelompok 11 - Universitas Pertamina"
@@ -1228,14 +1214,12 @@
           </div>
         </div>
 
-        <!-- Informasi Teknis Sistem -->
         <div class="space-y-2 pt-1">
           <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026, Universitas Pertamina.</p>
           <p>• <strong>Kapasitas MCB Kost:</strong> Batas arus MCB diatur default 4 A (900 VA) untuk memantau persentase kapasitas arus secara real-time.</p>
-          <p>• <strong>SmartWatt AI Room Chat:</strong> Tab khusus ruang diskusi dan laporan suara otomatis (suara pria) yang menganalisis data pengukuran PZEM-004T secara langsung.</p>
+          <p>• <strong>SmartWatt AI Room Chat:</strong> Tab khusus tanya jawab interaktif dan voice report (Real-Time, Daily, Weekly, Monthly) dengan suara pria.</p>
           <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
         </div>
-
       </div>
     </div>
   </div>
@@ -1339,9 +1323,6 @@
       cost_cum: { label: "Biaya",    unit: "Rp", light: "#0ea5e9", dark: "#38bdf8", topLight: "rgba(14, 165, 233, 0.22)", topDark: "rgba(56, 189, 248, 0.28)" }
     };
 
-    // =========================================================================
-    // EKSTRAK NILAI BIAYA LANGSUNG DARI SPREADSHEET JSON
-    // =========================================================================
     function extractSheetCost(item) {
       const candidateKeys = ["cost", "biaya", "estimasi_biaya", "tagihan", "rupiah", "price", "tarif_rp"];
       for (const k of candidateKeys) {
@@ -1410,14 +1391,12 @@
       const maleKeywords = ["ardi", "andika", "male", "guy", "david", "mark", "daniel", "george", "ryan", "christopher", "steffan"];
       const femaleKeywords = ["gadis", "damayanti", "female", "zira", "hazel", "jenny", "aria", "samantha", "victoria"];
 
-      // 1. Cari suara pria Bahasa Indonesia (misal Microsoft Ardi / Andika)
       let v = voices.find(voice =>
         voice.lang.toLowerCase().includes("id") &&
         maleKeywords.some(k => voice.name.toLowerCase().includes(k))
       );
       if (v) return v;
 
-      // 2. Cari suara Bahasa Indonesia yang bukan suara wanita standar
       v = voices.find(voice =>
         voice.lang.toLowerCase().includes("id") &&
         !femaleKeywords.some(k => voice.name.toLowerCase().includes(k)) &&
@@ -1425,13 +1404,11 @@
       );
       if (v) return v;
 
-      // 3. Cari suara pria bahasa lain yang natural (misal Microsoft Guy / David / Daniel)
       v = voices.find(voice =>
         maleKeywords.some(k => voice.name.toLowerCase().includes(k))
       );
       if (v) return v;
 
-      // 4. Fallback Bahasa Indonesia dengan pitch diturunkan agar terdengar lebih maskulin
       return voices.find(voice => voice.lang.toLowerCase().includes("id")) || voices[0];
     }
 
@@ -1457,7 +1434,6 @@
         utter.lang = "id-ID";
       }
 
-      // Atur pitch agak rendah (0.86) supaya karakter suara terdengar tegas & cowo natural
       const isExplicitMale = maleVoice && ["ardi", "andika", "male", "guy", "david", "mark", "daniel", "george", "ryan"].some(k => maleVoice.name.toLowerCase().includes(k));
       utter.pitch = isExplicitMale ? 0.95 : 0.82;
       utter.rate = 1.02;
@@ -1497,7 +1473,7 @@
       localStorage.setItem("em_gemini_key", geminiApiKey);
       updateGeminiBadgeUI();
       document.getElementById("geminiApiKeyBar").classList.add("hidden");
-      showSmartToast("success", "Gemini API Key Disimpan", geminiApiKey ? "Room chat kini terhubung langsung ke model Gemini API." : "API Key dihapus, menggunakan mode analisis pintar lokal.");
+      showSmartToast("success", "Gemini API Key Disimpan", geminiApiKey ? "Room chat kini terhubung langsung ke model Gemini 2.5 Flash." : "API Key dihapus, menggunakan mode tanya jawab cerdas lokal.");
     }
 
     function updateGeminiBadgeUI() {
@@ -1507,7 +1483,7 @@
         badge.textContent = "Gemini 2.5 Flash Live";
         badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
       } else {
-        badge.textContent = "SmartWatt Local AI";
+        badge.textContent = "SmartWatt Smart Q&A";
         badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300";
       }
     }
@@ -1525,7 +1501,7 @@
       }
 
       const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
-      const periodNameMap = { daily: "24 Jam Terakhir (Per Hari)", weekly: "7 Hari Terakhir (Per Minggu)", monthly: "30 Hari Terakhir (Per Bulan)" };
+      const periodNameMap = { daily: "Daily (24 Jam Terakhir)", weekly: "Weekly (7 Hari Terakhir)", monthly: "Monthly (30 Hari Terakhir)" };
       const hrs = periodHoursMap[period] || 24;
       const slice = rawLogs.filter(d => d.unix >= latest.unix - hrs * 3600);
       const set = slice.length > 0 ? slice : rawLogs;
@@ -1547,74 +1523,128 @@
       return `Periode ${periodNameMap[period]}: Rata-rata Tegangan ${avgV.toFixed(1)} V, Rata-rata Arus ${avgA.toFixed(2)} A, Rata-rata Daya ${avgW.toFixed(0)} W, Beban Puncak ${peakW.toFixed(0)} W, Konsumsi Energi ${deltaKwh.toFixed(3)} kWh, Biaya Periode Rp ${Math.round(costVal).toLocaleString("id-ID")}, Proyeksi 30 Hari Rp ${Math.round(est30Cost).toLocaleString("id-ID")} (Target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}).`;
     }
 
-    function generateSmartLocalReply(userPrompt, period = "realtime") {
+    // 1. Generator khusus untuk tombol Voice Report (Real-Time, Daily, Weekly, Monthly)
+    function generatePeriodVoiceReport(period) {
       if (rawLogs.length === 0) {
-        return {
-          text: "Halo Deni! Saat ini data sensor PZEM-004T belum terbaca. Coba klik tombol Refresh di kanan atas lalu tanyakan lagi ya.",
-          speech: "Halo Deni! Saat ini data sensor belum terbaca. Coba klik tombol refresh di kanan atas lalu tanyakan lagi ya."
-        };
+        return "Halo Deni! Data sensor PZEM-004T belum terbaca. Coba tekan tombol Refresh di kanan atas terlebih dahulu.";
       }
 
       const latest = rawLogs[rawLogs.length - 1];
       const ampPct = Math.round((latest.current / mcbLimitAmp) * 100);
       const isOnline = ((Math.floor(Date.now() / 1000) - latest.unix) / 60) <= 10;
 
-      if (period !== "realtime") {
-        const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
-        const periodTitleMap = { daily: "Harian (24 Jam)", weekly: "Mingguan (7 Hari)", monthly: "Bulanan (30 Hari)" };
-        const hrs = periodHoursMap[period] || 24;
-        const slice = rawLogs.filter(d => d.unix >= latest.unix - hrs * 3600);
-        const set = slice.length > 0 ? slice : rawLogs;
+      if (period === "realtime") {
+        const loadAdvice = ampPct >= 80
+          ? `Perhatian, beban arus sudah mencapai ${ampPct}% dari batas MCB ${mcbLimitAmp} A. Sebaiknya kurangi beban agar MCB tidak trip.`
+          : `Pemakaian arus sebesar ${ampPct}% dari batas MCB ${mcbLimitAmp} A masih aman dan terkendali.`;
+        const voltAdvice = (latest.voltage < 198 || latest.voltage > 231)
+          ? `Tegangan ${latest.voltage.toFixed(1)} V berada di luar rentang standar SPLN (198–231 V).`
+          : `Tegangan ${latest.voltage.toFixed(1)} V stabil dalam batas standar PLN.`;
 
-        const avgV = set.reduce((s, d) => s + d.voltage, 0) / set.length;
-        const avgA = set.reduce((s, d) => s + d.current, 0) / set.length;
-        const avgW = set.reduce((s, d) => s + d.power, 0) / set.length;
-        const peakW = Math.max(...set.map(d => d.power));
+        return `⚡ **Voice Report Real-Time — Kost Deni**\n\n• **Status Node:** ${isOnline ? "Online" : "Offline"}\n• **Tegangan & Frekuensi:** ${latest.voltage.toFixed(1)} V | ${latest.frequency.toFixed(1)} Hz\n• **Arus & Beban MCB:** ${latest.current.toFixed(2)} A (${ampPct}% dari ${mcbLimitAmp} A)\n• **Daya Aktif & PF:** ${latest.power.toFixed(0)} W | PF ${latest.pf.toFixed(2)}\n\n💡 **Kesimpulan:** ${voltAdvice} ${loadAdvice}`;
+      }
+
+      const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
+      const periodTitleMap = { daily: "Daily (24 Jam)", weekly: "Weekly (7 Hari)", monthly: "Monthly (30 Hari)" };
+      const hrs = periodHoursMap[period] || 24;
+      const slice = rawLogs.filter(d => d.unix >= latest.unix - hrs * 3600);
+      const set = slice.length > 0 ? slice : rawLogs;
+
+      const avgV = set.reduce((s, d) => s + d.voltage, 0) / set.length;
+      const avgA = set.reduce((s, d) => s + d.current, 0) / set.length;
+      const avgW = set.reduce((s, d) => s + d.power, 0) / set.length;
+      const peakW = Math.max(...set.map(d => d.power));
+      const deltaKwh = Math.max(0, set[set.length - 1].energy - set[0].energy);
+      const firstCost = set[0].sheet_cost;
+      const lastCost = set[set.length - 1].sheet_cost;
+      const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
+      const costVal = isCum ? (lastCost - firstCost) : (lastCost === firstCost ? lastCost : set.reduce((a, b) => a + b.sheet_cost, 0));
+      const actualDays = Math.max(1, (set[set.length - 1].unix - set[0].unix) / 86400);
+      const est30Cost = (costVal / actualDays) * 30;
+
+      const budgetAdvice = est30Cost > monthlyBudget
+        ? `Proyeksi 30 hari sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} agak melebihi target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}. Pertimbangkan mengurangi beban perangkat watt tinggi.`
+        : `Proyeksi 30 hari sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} masih aman di bawah target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}.`;
+
+      return `📊 **Voice Report ${periodTitleMap[period]} — Kost Deni**\n\n• **Tegangan Rata-rata:** ${avgV.toFixed(1)} V\n• **Arus Rata-rata:** ${avgA.toFixed(2)} A\n• **Daya Rata-rata / Puncak:** ${avgW.toFixed(0)} W / ${peakW.toFixed(0)} W\n• **Total Energi:** ${deltaKwh.toFixed(3)} kWh\n• **Biaya Periode:** Rp ${Math.round(costVal).toLocaleString("id-ID")}\n\n💡 **Kesimpulan:** ${budgetAdvice}`;
+    }
+
+    // 2. Generator Jawaban Tanya-Jawab Kontekstual (Menjawab langsung sesuai pertanyaan user)
+    function generateContextualQAReply(userPrompt) {
+      const q = userPrompt.toLowerCase();
+
+      if (rawLogs.length === 0) {
+        return "Data sensor PZEM-004T belum terbaca saat ini. Silakan tekan tombol Refresh di pojok kanan atas terlebih dahulu agar saya bisa menjawab berdasarkan kondisi listrik kost kamu.";
+      }
+
+      const latest = rawLogs[rawLogs.length - 1];
+      const vNow = latest.voltage.toFixed(1);
+      const aNow = latest.current.toFixed(2);
+      const wNow = latest.power.toFixed(0);
+      const pfNow = latest.pf.toFixed(2);
+      const freqNow = latest.frequency.toFixed(1);
+      const ampPct = Math.round((latest.current / mcbLimitAmp) * 100);
+      const sisaWatt = Math.max(0, Math.round(mcbLimitWatt - latest.power));
+
+      // Pertanyaan tentang TEGANGAN (misal: kenapa tegangan tidak 220V / drop / naik turun)
+      if (q.includes("tegangan") || q.includes("volt") || q.includes("220")) {
+        const diff = (220 - latest.voltage).toFixed(1);
+        const statusSpln = (latest.voltage >= 198 && latest.voltage <= 231)
+          ? `masih masuk dalam batas toleransi standar PLN (SPLN 1:1978 yaitu **198 V hingga 231 V**, atau -10% sampai +5% dari 220 V)`
+          : `berada di luar batas toleransi ideal SPLN 1:1978 (**198 V – 231 V**)`;
+
+        return `Tegangan terukur di Kost Deni saat ini adalah **${vNow} V** (selisih **${Math.abs(diff)} V** dari nominal 220 V). Nilai ini ${statusSpln}.\n\n**Penyebab umum tegangan tidak tepat 220 V:**\n• **Jatuh Tegangan (Voltage Drop) pada Kabel:** Saat beban arus naik (saat ini **${aNow} A** / **${wNow} W**), hambatan internal pada kabel instalasi kost maupun kabel distribusi dari trafo PLN menyebabkan tegangan ujung turun beberapa volt.\n• **Beban Puncak Jaringan Lingkungan:** Pada jam sibuk pemakaian listrik sekitar kost, tegangan jaringan distribusi PLN umumnya sedikit turun.\n• **Toleransi Kalibrasi Sensor:** Modul PZEM-004T memiliki toleransi pembacaan tegangan sekitar ±0.5%.`;
+      }
+
+      // Pertanyaan tentang ARUS / MCB / JEGLEK / KAPASITAS DAYA
+      if (q.includes("arus") || q.includes("ampere") || q.includes("mcb") || q.includes("jeglek") || q.includes("trip") || q.includes("kuat")) {
+        const statusAman = ampPct >= 85
+          ? `Saat ini kondisinya **cukup rawan jeglek** karena arus sudah menyentuh **${ampPct}%** dari batas MCB.`
+          : `Saat ini kondisinya **masih aman** karena baru terpakai **${ampPct}%** dari kapasitas MCB.`;
+
+        return `Batas pengaman di Kost Deni diatur pada MCB **${mcbLimitAmp} A** (setara daya maksimal sekitar **${mcbLimitWatt} W** pada 220 V). Saat ini arus terukur **${aNow} A** dengan beban daya **${wNow} W**.\n\n${statusAman} Kamu masih memiliki sisa ruang daya sekitar **${sisaWatt} W** sebelum mendekati batas trip MCB.`;
+      }
+
+      // Pertanyaan tentang POWER FACTOR / PF / DAYA SEMU / DAYA REAKTIF
+      if (q.includes("pf") || q.includes("power factor") || q.includes("faktor daya") || q.includes("reaktif") || q.includes("semu")) {
+        const pfDesc = latest.pf >= 0.85
+          ? `Nilai PF **${pfNow}** tergolong **sangat efisien**, artinya hampir seluruh daya listrik dari PLN diubah menjadi kerja aktif.`
+          : `Nilai PF **${pfNow}** menandakan adanya beban induktif (seperti motor kipas, kompresor kulkas, atau adaptor switching tanpa PFC) yang menimbulkan daya reaktif sebesar **${latest.reactive_var.toFixed(0)} VAR**.`;
+
+        return `Faktor daya (Power Factor) di Kost Deni saat ini terukur **${pfNow}** dengan Daya Aktif **${wNow} W** dan Daya Semu **${latest.apparent_va.toFixed(0)} VA**.\n\n${pfDesc}`;
+      }
+
+      // Pertanyaan tentang FREKUENSI / HZ
+      if (q.includes("frekuensi") || q.includes("hz") || q.includes("50")) {
+        return `Frekuensi jaringan listrik di Kost Deni saat ini terukur **${freqNow} Hz**. Standar frekuensi sistem kelistrikan PLN di Indonesia adalah **50.0 Hz** dengan batas variasi normal ±0.2 hingga ±0.5 Hz, sehingga kondisi sinkronisasi jaringan saat ini sangat stabil.`;
+      }
+
+      // Pertanyaan tentang BIAYA / TAGIHAN / KWH / HEMAT
+      if (q.includes("biaya") || q.includes("tagihan") || q.includes("rupiah") || q.includes("kwh") || q.includes("boros") || q.includes("hemat")) {
+        const slice24 = rawLogs.filter(d => d.unix >= latest.unix - 24 * 3600);
+        const set = slice24.length > 0 ? slice24 : rawLogs;
         const deltaKwh = Math.max(0, set[set.length - 1].energy - set[0].energy);
         const firstCost = set[0].sheet_cost;
         const lastCost = set[set.length - 1].sheet_cost;
         const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
-        const costVal = isCum ? (lastCost - firstCost) : (lastCost === firstCost ? lastCost : set.reduce((a, b) => a + b.sheet_cost, 0));
-        const actualDays = Math.max(1, (set[set.length - 1].unix - set[0].unix) / 86400);
-        const est30Cost = (costVal / actualDays) * 30;
+        const cost24 = isCum ? (lastCost - firstCost) : (lastCost === firstCost ? lastCost : set.reduce((a, b) => a + b.sheet_cost, 0));
 
-        const budgetAdvice = est30Cost > monthlyBudget
-          ? `Proyeksi bulanan sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} agak melebihi target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}. Sebaiknya kurangi pemakaian pemanas air atau perangkat watt tinggi pada malam hari.`
-          : `Proyeksi bulanan sekitar Rp ${Math.round(est30Cost).toLocaleString("id-ID")} masih sangat aman di bawah target anggaran Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}.`;
-
-        const text = `📊 **Laporan Kelistrikan ${periodTitleMap[period]} — Kost Deni**\n\n• **Tegangan Rata-rata:** ${avgV.toFixed(1)} V\n• **Arus Rata-rata:** ${avgA.toFixed(2)} A (Batas MCB ${mcbLimitAmp} A)\n• **Daya Rata-rata / Puncak:** ${avgW.toFixed(0)} W / ${peakW.toFixed(0)} W\n• **Total Energi:** ${deltaKwh.toFixed(3)} kWh\n• **Estimasi Biaya:** Rp ${Math.round(costVal).toLocaleString("id-ID")}\n\n💡 **Analisis:** ${budgetAdvice}`;
-        const speech = `Laporan kelistrikan periode ${periodTitleMap[period]} untuk Kost Deni. Rata-rata tegangan ${avgV.toFixed(1)} volt, arus rata-rata ${avgA.toFixed(2)} ampere, daya rata-rata ${Math.round(avgW)} watt dengan beban puncak ${Math.round(peakW)} watt. Total energi ${deltaKwh.toFixed(2)} kilowatt hour dan biaya ${Math.round(costVal)} rupiah. ${budgetAdvice}`;
-        return { text, speech };
+        return `Dalam 24 jam terakhir, konsumsi energi Kost Deni tercatat sebesar **${deltaKwh.toFixed(3)} kWh** dengan biaya sekitar **Rp ${Math.round(cost24).toLocaleString("id-ID")}** (total meter kumulatif **${latest.energy.toFixed(2)} kWh**).\n\n**Tips agar tetap di bawah target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}/bulan:**\n• Hindari menyalakan perangkat pemanas atau penanak nasi bersamaan dalam waktu lama.\n• Matikan perangkat dengan daya standby (charger, monitor, PC) saat kamar kosong.`;
       }
 
-      const loadAdvice = ampPct >= 80
-        ? `Perhatian, beban arus sudah mencapai ${ampPct}% dari batas MCB ${mcbLimitAmp} A. Hindari menyalakan perangkat daya besar bersamaan supaya MCB tidak trip.`
-        : ampPct >= 50
-          ? `Pemakaian arus berada di level menengah (${ampPct}% dari kapasitas MCB ${mcbLimitAmp} A) dan masih terkendali.`
-          : `Kapasitas listrik sangat longgar, baru terpakai ${ampPct}% dari batas MCB ${mcbLimitAmp} A.`;
-
-      const voltAdvice = (latest.voltage < 198 || latest.voltage > 231)
-        ? `Tegangan ${latest.voltage.toFixed(1)} V berada di luar rentang ideal SPLN (198–231 V).`
-        : `Tegangan ${latest.voltage.toFixed(1)} V stabil dalam batas standar PLN.`;
-
-      const qLower = userPrompt.toLowerCase();
-      let extraAnswer = "";
-      if (qLower.includes("hemat") || qLower.includes("tips") || qLower.includes("tagihan")) {
-        extraAnswer = "\n\n**Saran Penghematan:** Cabut charger atau perangkat standby saat keluar kamar, serta gunakan timer pada pendingin atau pemanas ruangan.";
-      } else if (qLower.includes("jeglek") || qLower.includes("mcb") || qLower.includes("kuat")) {
-        const sisaWatt = Math.max(0, mcbLimitWatt - latest.power);
-        extraAnswer = `\n\n**Sisa Kapasitas Daya:** Masih tersedia sekitar **${Math.round(sisaWatt)} Watt** sebelum menyentuh batas maksimal MCB ${mcbLimitAmp} A (${mcbLimitWatt} W).`;
+      // Pertanyaan tentang ALAT / SENSOR / HARDWARE / PZEM
+      if (q.includes("pzem") || q.includes("sensor") || q.includes("alat") || q.includes("wemos") || q.includes("esp")) {
+        return `Sistem monitoring ini menggunakan sensor energi AC **PZEM-004T** yang dikendalikan oleh mikrokontroler **Wemos D1 Mini (ESP8266)** untuk mengukur Tegangan (**${vNow} V**), Arus (**${aNow} A**), Daya Aktif (**${wNow} W**), Energi (**${latest.energy.toFixed(2)} kWh**), Frekuensi (**${freqNow} Hz**), dan Power Factor (**${pfNow}**) secara real-time.`;
       }
 
-      const text = `⚡ **Status & Analisis Real-Time Kost Deni**\n\n• **Koneksi Node:** ${isOnline ? "Online (Aktif)" : "Offline (Terputus)"}\n• **Tegangan & Frekuensi:** ${latest.voltage.toFixed(1)} V | ${latest.frequency.toFixed(1)} Hz\n• **Arus & Beban MCB:** ${latest.current.toFixed(2)} A (${ampPct}% dari ${mcbLimitAmp} A)\n• **Daya Aktif & PF:** ${latest.power.toFixed(0)} W | PF ${latest.pf.toFixed(2)}\n\n💡 **Analisis:** ${voltAdvice} ${loadAdvice}${extraAnswer}`;
-      const speech = `Laporan real-time SmartWatt untuk Kost Deni. Status perangkat ${isOnline ? "online" : "offline"}. Tegangan ${latest.voltage.toFixed(1)} volt, arus ${latest.current.toFixed(2)} ampere, daya aktif ${Math.round(latest.power)} watt dengan faktor daya ${latest.pf.toFixed(2)}. ${voltAdvice} ${loadAdvice}`;
-      return { text, speech };
+      // Jawaban umum yang tetap kontekstual & menyarankan API Key jika ingin obrolan AI bebas
+      return `Berdasarkan pembacaan sensor saat ini, kelistrikan Kost Deni berada pada tegangan **${vNow} V**, arus **${aNow} A** (${ampPct}% kapasitas MCB ${mcbLimitAmp} A), daya aktif **${wNow} W**, dan PF **${pfNow}**.\n\nKalau ada hal spesifik yang ingin kamu tanyakan soal parameter tersebut (misalnya penyebab tegangan turun, keamanan beban MCB, atau estimasi tagihan), silakan tanyakan langsung—atau klik tombol **API Key** di kanan atas untuk menghubungkan model **Gemini 2.5 Flash** agar bisa menjawab topik apa pun secara bebas.`;
     }
 
     async function callGeminiGenerativeAPI(userPrompt) {
       if (!geminiApiKey) return null;
       const contextData = buildTelemetrySnapshotText("realtime") + " | " + buildTelemetrySnapshotText("daily");
-      const systemInstruction = `Kamu adalah SmartWatt AI, asisten cerdas monitoring listrik untuk Kost Deni (MCB ${mcbLimitAmp} A / ${mcbLimitWatt} W). Jawab dalam Bahasa Indonesia yang ramah, ringkas, informatif, dan langsung ke inti berdasarkan data telemetri nyata berikut: ${contextData}`;
+      const systemInstruction = `Kamu adalah SmartWatt AI, asisten teknik elektro dan monitoring energi untuk Kost Deni (MCB ${mcbLimitAmp} A / ${mcbLimitWatt} W, sensor PZEM-004T + Wemos D1 Mini). Jawab pertanyaan pengguna secara langsung, relevan, akurat secara teknis, dan ramah dalam Bahasa Indonesia berdasarkan data telemetri terkini berikut: ${contextData}`;
 
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
@@ -1678,7 +1708,7 @@
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 </svg>
-                <span>Putar Voice Report (Suara Cowo)</span>
+                <span>Putar Suara (Cowo)</span>
               </button>
               <span class="text-[10px] text-[#64748b] tabular-nums">${timeStr}</span>
             </div>
@@ -1729,7 +1759,7 @@
     function initSmartWattChatRoom() {
       if (chatInitialized) return;
       chatInitialized = true;
-      const introText = "Halo Deni! Saya **SmartWatt AI**, asisten kelistrikan Kost Deni.\n\nKamu bisa menanyakan kondisi daya, kapasitas MCB **4 A**, prediksi biaya bulanan, atau langsung klik tombol **Voice Report** di atas untuk mendengarkan laporan & analisis dengan suara pria.";
+      const introText = "Halo Deni! Saya **SmartWatt AI**, asisten kelistrikan Kost Deni.\n\nSilakan tanyakan apa saja mengenai tegangan, arus MCB **4 A**, faktor daya, atau tagihan listrik—atau pilih tombol **Real-Time**, **Daily**, **Weekly**, dan **Monthly** di atas untuk mendengarkan Voice Report.";
       appendChatBubble("ai", introText, false);
     }
 
@@ -1744,17 +1774,16 @@
 
     async function triggerChatVoiceReport(period) {
       const labelMap = {
-        realtime: "Buatkan Voice Report & analisis kondisi listrik saat ini.",
-        daily: "Buatkan Voice Report & analisis pemakaian listrik hari ini (24 jam).",
-        weekly: "Buatkan Voice Report & analisis pemakaian listrik minggu ini (7 hari).",
-        monthly: "Buatkan Voice Report & analisis pemakaian listrik bulan ini (30 hari)."
+        realtime: "Voice Report: Real-Time",
+        daily: "Voice Report: Daily",
+        weekly: "Voice Report: Weekly",
+        monthly: "Voice Report: Monthly"
       };
-      const userText = labelMap[period] || labelMap.realtime;
+      const userText = labelMap[period] || "Voice Report: Real-Time";
       appendChatBubble("user", userText, false);
       showTypingIndicator();
 
-      const localResult = generateSmartLocalReply(userText, period);
-      let finalReply = localResult.text;
+      let finalReply = generatePeriodVoiceReport(period);
 
       if (geminiApiKey) {
         const snapshot = buildTelemetrySnapshotText(period);
@@ -1781,7 +1810,7 @@
         reply = await callGeminiGenerativeAPI(text);
       }
       if (!reply) {
-        reply = generateSmartLocalReply(text, "realtime").text;
+        reply = generateContextualQAReply(text);
       }
 
       hideTypingIndicator();
@@ -2434,7 +2463,6 @@
 
       const boxW = 15.026, boxH = 9.551, boxD = 4.65;
 
-      // ITEM 1: BASE BOX ENCLOSURE
       const gBaseBox = new THREE.Group();
       const matBody = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.18 });
 
@@ -2471,7 +2499,6 @@
         explodeOffset: new THREE.Vector3(0, 0, -2.5)
       };
 
-      // ITEM 2: 4x BANANA SOCKET JACK
       const gBanana = new THREE.Group();
       const bananaXs = [-4.50, -1.51, 1.50, 4.50];
       const matRedPlastic = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
@@ -2504,7 +2531,6 @@
         explodeOffset: new THREE.Vector3(0, 4.8, 0)
       };
 
-      // ITEM 3: WEMOS D1 MINI (ESP8266)
       const gWemos = new THREE.Group();
       const wemosBoard = new THREE.Mesh(
         new THREE.BoxGeometry(2.56, 3.42, 0.22),
@@ -2529,7 +2555,6 @@
         explodeOffset: new THREE.Vector3(-1.8, 1.2, 3.2)
       };
 
-      // ITEM 4: SENSOR PZEM-004T
       const gPzem = new THREE.Group();
       const pzemBoard = new THREE.Mesh(
         new THREE.BoxGeometry(6.8, 3.1, 0.2),
@@ -2555,7 +2580,6 @@
         explodeOffset: new THREE.Vector3(1.8, 0.8, 3.4)
       };
 
-      // ITEM 5: FRONT COVER PLATE
       const gFrontCover = new THREE.Group();
       const frontPlate = new THREE.Mesh(createRoundedBoxGeometry(boxW, boxH, 0.45, 0.22), matBody.clone());
       frontPlate.position.z = boxD / 2 + 0.18;
@@ -2572,7 +2596,6 @@
         explodeOffset: new THREE.Vector3(0, 0, 7.2)
       };
 
-      // ITEM 6: LCD-I2C 16x2 MODULE
       const gLcd = new THREE.Group();
       const lcdBezel = new THREE.Mesh(
         new THREE.BoxGeometry(7.45, 2.72, 0.35),
@@ -2604,7 +2627,6 @@
         explodeOffset: new THREE.Vector3(0, 0.8, 11.2)
       };
 
-      // ITEM 7: 3x PUSH BUTTON SELECTOR
       const gButtons = new THREE.Group();
       const btnXs = [-3.73, 0.01, 3.76];
       const matChrome = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
@@ -3186,7 +3208,6 @@
       }
     }
 
-    // ===== HEATMAP JAM (WIB) =====
     function renderHeatmap() {
       const el = document.getElementById("heatmapGrid");
       if (!el || rawLogs.length === 0) return;
