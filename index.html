@@ -167,6 +167,15 @@
       to { stroke-dashoffset: -40; }
     }
 
+    /* Animasi Gelombang Suara SmartWatt */
+    .voice-wave-bar {
+      animation: soundWave 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes soundWave {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+
     .dark #iconMoon { display: none; }
     .light #iconSun { display: none; }
 
@@ -244,7 +253,7 @@
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
               <polyline points="16 7 22 7 22 13"></polyline>
             </svg>
-            <span class="sidebar-label truncate">Trends &amp; Forecast</span>
+            <span class="sidebar-label truncate">Trends &amp; SmartWatt</span>
           </button>
 
           <button onclick="navigateMenu('hardware3d', this)"
@@ -361,6 +370,16 @@
 
             <button id="installAppBtn" onclick="installPWA()" class="hidden items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#0284c7] text-white shadow-sm hover:bg-[#0369a1] transition">
               Install App
+            </button>
+
+            <!-- Tombol Quick Voice Report SmartWatt -->
+            <button onclick="speakSmartWattReport()" title="Bacakan Laporan & Analisis SmartWatt"
+              class="w-9 h-9 rounded-xl bg-[#e0f2fe] dark:bg-sky-500/15 hover:bg-sky-200/70 dark:hover:bg-sky-500/25 border border-sky-200 dark:border-sky-500/30 text-[#0284c7] dark:text-sky-300 flex items-center justify-center transition active:scale-90">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
             </button>
 
             <!-- Tombol Smart Alerts -->
@@ -624,12 +643,115 @@
               </div>
             </section>
 
+            <!-- 2B. SMARTWATT AI ASSISTANT & VOICE REPORT -->
+            <section id="sectionSmartWatt" class="clean-card rounded-2xl p-4 sm:p-5 space-y-3.5 animate-fade-up stagger-3 border-sky-200/80 dark:border-sky-500/30">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0369a1] text-white flex items-center justify-center shadow-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-extrabold text-sm text-[#0f172a] dark:text-white">SmartWatt AI &amp; Voice Report</h3>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0284c7] dark:bg-sky-500/20 dark:text-sky-300">
+                        Asisten Energi
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-[#64748b] dark:text-slate-400">Analisis cerdas kelistrikan, laporan suara otomatis &amp; koneksi Gemini / Google AI</p>
+                  </div>
+                </div>
+
+                <!-- Pilihan Periode Laporan SmartWatt -->
+                <div class="bg-[#f1f5f9] dark:bg-slate-900/90 p-1 rounded-xl flex gap-1 text-[11px]" id="smartWattPeriodGroup">
+                  <button data-swperiod="realtime" class="sw-period-btn bg-white dark:bg-slate-800 text-[#0284c7] dark:text-sky-300 shadow-2xs font-bold px-2.5 py-1 rounded-lg transition">
+                    Saat Ini
+                  </button>
+                  <button data-swperiod="daily" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
+                    Per Hari
+                  </button>
+                  <button data-swperiod="weekly" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
+                    Per Minggu
+                  </button>
+                  <button data-swperiod="monthly" class="sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition">
+                    Per Bulan
+                  </button>
+                </div>
+              </div>
+
+              <!-- Ringkasan Analisis Otomatis -->
+              <div class="rounded-xl bg-[#f8fafc] dark:bg-slate-900/80 border border-[#e2e8f0] dark:border-slate-800 p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span id="swReportHeader" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7] dark:text-sky-400">
+                    Ringkasan &amp; Analisis (Saat Ini)
+                  </span>
+                  <div id="voiceWaveIndicator" class="hidden items-center gap-0.5 h-3.5">
+                    <span class="w-1 h-full bg-[#f97316] rounded-full voice-wave-bar" style="animation-delay: 0s"></span>
+                    <span class="w-1 h-full bg-[#0284c7] rounded-full voice-wave-bar" style="animation-delay: 0.15s"></span>
+                    <span class="w-1 h-full bg-[#f97316] rounded-full voice-wave-bar" style="animation-delay: 0.3s"></span>
+                    <span class="w-1 h-full bg-[#0284c7] rounded-full voice-wave-bar" style="animation-delay: 0.45s"></span>
+                  </div>
+                </div>
+                <p id="swAnalysisText" class="text-xs text-[#0f172a] dark:text-slate-200 leading-relaxed">
+                  Menunggu sinkronisasi data dari sensor PZEM-004T untuk menyusun laporan dan analisis kelistrikan...
+                </p>
+              </div>
+
+              <!-- Tombol Kontrol Voice Report -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btnSpeakReport" onclick="speakSmartWattReport()"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#0284c7] hover:bg-[#0369a1] active:scale-[0.98] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span id="btnSpeakLabel">Bacakan Report &amp; Analisis</span>
+                </button>
+
+                <button id="btnStopVoice" onclick="stopSmartWattVoice()"
+                  class="hidden inline-flex items-center justify-center gap-1.5 bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/25 font-bold text-xs px-3 py-2.5 rounded-xl transition">
+                  Hentikan Suara
+                </button>
+
+                <button onclick="copySmartWattPrompt()"
+                  class="inline-flex items-center justify-center gap-1.5 bg-[#f1f5f9] dark:bg-slate-800 hover:bg-slate-200/70 text-[#0f172a] dark:text-slate-200 font-semibold text-xs px-3 py-2.5 rounded-xl transition">
+                  Salin Data Analisis
+                </button>
+              </div>
+
+              <!-- Integrasi Tanya Gemini / Google AI Mode -->
+              <div class="pt-3 border-t border-[#e2e8f0] dark:border-slate-800/80 space-y-2">
+                <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400">
+                  Konsultasi Lanjutan dengan Gemini / Google AI Mode (Otomatis menyertakan data Kost Deni)
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="smartWattQuestionInput" type="text"
+                    placeholder="Contoh: Kenapa daya malam ini naik? Bagaimana cara menghemat tagihan?"
+                    class="flex-1 bg-[#f8fafc] dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
+                  <div class="flex gap-1.5">
+                    <button onclick="askExternalAI('gemini')"
+                      class="flex-1 sm:flex-none bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:opacity-95 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition active:scale-95 whitespace-nowrap">
+                      Tanya Gemini
+                    </button>
+                    <button onclick="askExternalAI('google')"
+                      class="flex-1 sm:flex-none bg-[#ffedd5] hover:bg-orange-200/80 text-[#f97316] dark:bg-orange-500/20 dark:text-orange-300 font-bold text-xs px-3 py-2 rounded-xl transition active:scale-95 whitespace-nowrap">
+                      Google AI Mode
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
           </div>
 
           <!-- PANEL KANAN -->
           <div class="xl:col-span-5 space-y-4">
 
-            <!-- 3. GRID 6 KARTU PARAMETER (TERMASUK DAYA AKTIF & FREKUENSI) -->
+            <!-- 3. GRID 6 KARTU PARAMETER -->
             <section class="grid grid-cols-2 gap-3 tabular-nums animate-fade-up stagger-3">
               <div class="clean-card rounded-2xl p-4">
                 <div class="flex items-center justify-between">
@@ -650,7 +772,7 @@
                   </div>
                 </div>
                 <div id="cardCurr" class="text-xl font-extrabold text-[#0f172a] dark:text-white mt-2">-- A</div>
-                <p class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">Max 4 A</p>
+                <p id="cardCurrSub" class="text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium">0% terpakai dari batas 4 A</p>
               </div>
 
               <div class="clean-card rounded-2xl p-4">
@@ -675,7 +797,7 @@
                 <p id="cardDailyAvg" class="text-[11px] text-[#64748b] dark:text-slate-400 mt-1 font-medium">~ -- kWh / hari</p>
               </div>
 
-              <!-- KARTU BARU: DAYA AKTIF -->
+              <!-- KARTU DAYA AKTIF -->
               <div class="clean-card rounded-2xl p-4">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-semibold text-[#64748b] dark:text-slate-400 uppercase tracking-wide">Daya Aktif</span>
@@ -687,7 +809,7 @@
                 <p id="cardActivePowerSub" class="text-[11px] text-[#64748b] dark:text-slate-400 mt-1 font-medium">Beban Real-time</p>
               </div>
 
-              <!-- KARTU BARU: FREKUENSI -->
+              <!-- KARTU FREKUENSI -->
               <div class="clean-card rounded-2xl p-4">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-semibold text-[#64748b] dark:text-slate-400 uppercase tracking-wide">Frekuensi</span>
@@ -763,6 +885,7 @@
                 </table>
               </div>
             </section>
+
             <!-- 5. TOMBOL AKSI -->
             <section class="grid grid-cols-2 gap-3 animate-fade-up stagger-4">
               <button onclick="toggleModal('tableModal', true)"
@@ -1075,8 +1198,8 @@
         <!-- Informasi Teknis Sistem -->
         <div class="space-y-2 pt-1">
           <p>• <strong>Identitas Sistem:</strong> WattSense — Kelompok 11 - Pengukuran dan Instrumentasi-EE5-2026, Universitas Pertamina.</p>
-          <p>• <strong>Sinkronisasi Biaya Spreadsheet:</strong> Nilai biaya diambil langsung dari kolom biaya pada Spreadsheet tanpa perhitungan ulang tarif.</p>
-          <p>• <strong>Prediksi Grafik (Forecast):</strong> Garis proyeksi putus-putus menghitung tren perubahan Daya, Volt, Arus, dan Biaya untuk 6 jam ke depan beserta estimasi kWh.</p>
+          <p>• <strong>Kapasitas MCB Kost:</strong> Batas arus MCB diatur default 4 A (900 VA) untuk memantau persentase kapasitas arus secara real-time.</p>
+          <p>• <strong>SmartWatt AI &amp; Voice Report:</strong> Menyediakan laporan suara otomatis dan analisis dasar periode Real-time, Harian, Mingguan, hingga Bulanan serta integrasi konsultasi Gemini / Google AI.</p>
           <p>• <strong>Hardware &amp; 3D Digital Twin:</strong> Model 3D dibangun sesuai dimensi teknik 150 x 95 x 52.5 mm dan menampilkan data sensor serta mode layar LCD virtual secara interaktif.</p>
         </div>
 
@@ -1095,15 +1218,21 @@
       <div class="space-y-3.5">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400 mb-1">Batas MCB (Watt)</label>
-            <input id="mcbInput" type="number" step="50" value="1300"
+            <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400 mb-1">Batas Daya MCB (Watt)</label>
+            <input id="mcbInput" type="number" step="50" value="900"
               class="w-full bg-[#f8fafc] dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400 mb-1">Target Bulanan (Rp)</label>
-            <input id="budgetInput" type="number" step="10000" value="300000"
+            <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400 mb-1">Batas Arus MCB (A)</label>
+            <input id="mcbAmpInput" type="number" step="0.5" value="4"
               class="w-full bg-[#f8fafc] dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#64748b] dark:text-slate-400 mb-1">Target Anggaran Bulanan (Rp)</label>
+          <input id="budgetInput" type="number" step="10000" value="300000"
+            class="w-full bg-[#f8fafc] dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0284c7]" />
         </div>
 
         <div>
@@ -1146,12 +1275,16 @@
     let needsInitialFit = true;
 
     let pollSeconds = Number(localStorage.getItem("em_poll_sec")) || 15;
-    let mcbLimitWatt = Number(localStorage.getItem("em_mcb_watt")) || 1300;
+    let mcbLimitWatt = Number(localStorage.getItem("em_mcb_watt")) || 900;
+    let mcbLimitAmp = Number(localStorage.getItem("em_mcb_amp")) || 4;
     let monthlyBudget = Number(localStorage.getItem("em_monthly_budget")) || 300000;
     let toastAlertsEnabled = localStorage.getItem("em_toast_alerts") !== "0";
     let newRowNotifyEnabled = localStorage.getItem("em_new_row_notify") !== "0";
     let pollTimerId = null;
     let lastKnownUnix = 0;
+
+    let smartWattPeriod = "realtime";
+    let isSpeakingReport = false;
 
     let chart = null;
     let areaSeries = null;
@@ -1193,6 +1326,187 @@
         }
       }
       return 0;
+    }
+
+    // =========================================================================
+    // SMARTWATT AI & VOICE REPORT ENGINE
+    // =========================================================================
+    document.querySelectorAll(".sw-period-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sw-period-btn").forEach(b => {
+          b.className = "sw-period-btn text-[#64748b] dark:text-slate-400 font-semibold px-2.5 py-1 rounded-lg transition";
+        });
+        btn.className = "sw-period-btn bg-white dark:bg-slate-800 text-[#0284c7] dark:text-sky-300 shadow-2xs font-bold px-2.5 py-1 rounded-lg transition";
+        smartWattPeriod = btn.dataset.swperiod;
+        updateSmartWattSummary();
+      });
+    });
+
+    function buildSmartWattReportData() {
+      if (rawLogs.length === 0) {
+        return {
+          title: "Belum Ada Data",
+          displayText: "Data sensor PZEM-004T belum tersedia. Silakan tunggu sinkronisasi.",
+          speechText: "Data sensor belum tersedia. Silakan tunggu proses sinkronisasi selesai.",
+          promptContext: "Sistem WattSense belum menerima data sensor."
+        };
+      }
+
+      const latest = rawLogs[rawLogs.length - 1];
+      const ampPct = Math.round((latest.current / mcbLimitAmp) * 100);
+      const isOnline = ((Math.floor(Date.now() / 1000) - latest.unix) / 60) <= 10;
+
+      if (smartWattPeriod === "realtime") {
+        const voltNote = latest.voltage < 198
+          ? "Tegangan terdeteksi rendah di bawah standar 198 volt."
+          : latest.voltage > 231
+            ? "Tegangan terdeteksi tinggi di atas batas 231 volt."
+            : "Tegangan berada dalam rentang normal standar SPLN.";
+        const loadNote = ampPct >= 80
+          ? `Peringatan, arus sudah memakai ${ampPct} persen kapasitas MCB ${mcbLimitAmp} ampere, hindari menyalakan perangkat daya besar bersamaan.`
+          : ampPct >= 50
+            ? `Beban sedang, arus terpakai ${ampPct} persen dari batas MCB ${mcbLimitAmp} ampere.`
+            : `Beban ringan dan aman, baru terpakai ${ampPct} persen dari kapasitas MCB ${mcbLimitAmp} ampere.`;
+        const pfNote = latest.pf >= 0.85
+          ? `Faktor daya sangat efisien sebesar ${latest.pf.toFixed(2)}.`
+          : `Faktor daya terukur ${latest.pf.toFixed(2)}, terdapat beban induktif yang cukup terasa.`;
+
+        const displayText = `Status Perangkat: ${isOnline ? "Online" : "Offline"}. Tegangan saat ini ${latest.voltage.toFixed(1)} V, Arus ${latest.current.toFixed(2)} A (${ampPct}% terpakai dari batas ${mcbLimitAmp} A), Daya Aktif ${latest.power.toFixed(0)} W, dan Frekuensi ${latest.frequency.toFixed(1)} Hz. Analisis: ${voltNote} ${loadNote} ${pfNote}`;
+        const speechText = `Laporan SmartWatt kondisi saat ini untuk Kost Deni. Status sistem ${isOnline ? "online" : "offline"}. Tegangan terukur ${latest.voltage.toFixed(1)} volt, arus ${latest.current.toFixed(2)} ampere atau ${ampPct} persen dari batas MCB ${mcbLimitAmp} ampere, dengan daya aktif ${Math.round(latest.power)} watt. Analisis singkat: ${voltNote} ${loadNote} ${pfNote}`;
+
+        return {
+          title: "Ringkasan & Analisis (Saat Ini)",
+          displayText,
+          speechText,
+          promptContext: `Data Real-time Kost Deni (MCB ${mcbLimitAmp}A / ${mcbLimitWatt}W): Tegangan=${latest.voltage.toFixed(1)}V, Arus=${latest.current.toFixed(2)}A (${ampPct}% MCB), Daya=${latest.power.toFixed(0)}W, PF=${latest.pf.toFixed(2)}, Frekuensi=${latest.frequency.toFixed(1)}Hz, Total Energi=${latest.energy.toFixed(2)}kWh.`
+        };
+      }
+
+      const periodHoursMap = { daily: 24, weekly: 168, monthly: 720 };
+      const periodLabelMap = { daily: "Per Hari (24 Jam)", weekly: "Per Minggu (7 Hari)", monthly: "Per Bulan (30 Hari)" };
+      const hours = periodHoursMap[smartWattPeriod] || 24;
+      const cutoff = latest.unix - hours * 3600;
+      const slice = rawLogs.filter(d => d.unix >= cutoff);
+      const dataSet = slice.length > 0 ? slice : rawLogs;
+
+      const avgV = dataSet.reduce((s, d) => s + d.voltage, 0) / dataSet.length;
+      const avgA = dataSet.reduce((s, d) => s + d.current, 0) / dataSet.length;
+      const avgW = dataSet.reduce((s, d) => s + d.power, 0) / dataSet.length;
+      const peakW = Math.max(...dataSet.map(d => d.power));
+      const deltaKwh = Math.max(0, dataSet[dataSet.length - 1].energy - dataSet[0].energy);
+
+      const firstCost = dataSet[0].sheet_cost;
+      const lastCost = dataSet[dataSet.length - 1].sheet_cost;
+      const isCum = lastCost >= firstCost && (lastCost - firstCost) > 0;
+      const periodCost = isCum
+        ? (lastCost - firstCost)
+        : (lastCost === firstCost ? lastCost : dataSet.reduce((acc, r) => acc + r.sheet_cost, 0));
+
+      const actualDays = Math.max(1, (dataSet[dataSet.length - 1].unix - dataSet[0].unix) / 86400);
+      const est30DaysCost = (periodCost / actualDays) * 30;
+      const budgetStatus = est30DaysCost > monthlyBudget
+        ? `Proyeksi bulanan sekitar Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")} berpotensi melampaui target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}. Disarankan mengurangi pemakaian perangkat pemanas atau pendingin di jam puncak.`
+        : `Proyeksi bulanan sekitar Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")} masih aman di bawah target anggaran Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}.`;
+
+      const displayText = `Periode ${periodLabelMap[smartWattPeriod]}: Rata-rata Tegangan ${avgV.toFixed(1)} V, Rata-rata Arus ${avgA.toFixed(2)} A, Rata-rata Daya ${avgW.toFixed(0)} W (Puncak ${peakW.toFixed(0)} W), Konsumsi Energi ${deltaKwh.toFixed(3)} kWh dengan Biaya Rp ${Math.round(periodCost).toLocaleString("id-ID")}. Analisis: ${budgetStatus}`;
+      const speechText = `Laporan SmartWatt periode ${periodLabelMap[smartWattPeriod]} untuk Kost Deni. Rata-rata tegangan ${avgV.toFixed(1)} volt, arus rata-rata ${avgA.toFixed(2)} ampere, daya rata-rata ${Math.round(avgW)} watt dengan beban puncak mencapai ${Math.round(peakW)} watt. Total energi terpakai ${deltaKwh.toFixed(2)} kilowatt hour dengan estimasi biaya ${Math.round(periodCost)} rupiah. Analisis dasar: ${budgetStatus}`;
+
+      return {
+        title: `Ringkasan & Analisis (${periodLabelMap[smartWattPeriod]})`,
+        displayText,
+        speechText,
+        promptContext: `Data Periode ${periodLabelMap[smartWattPeriod]} Kost Deni: Rata-rata V=${avgV.toFixed(1)}V, Rata-rata I=${avgA.toFixed(2)}A, Rata-rata P=${avgW.toFixed(0)}W, Peak P=${peakW.toFixed(0)}W, Energi=${deltaKwh.toFixed(3)}kWh, Biaya=Rp ${Math.round(periodCost).toLocaleString("id-ID")}, Proyeksi 30 hari=Rp ${Math.round(est30DaysCost).toLocaleString("id-ID")}.`
+      };
+    }
+
+    function updateSmartWattSummary() {
+      const report = buildSmartWattReportData();
+      const headerEl = document.getElementById("swReportHeader");
+      const textEl = document.getElementById("swAnalysisText");
+      if (headerEl) headerEl.textContent = report.title;
+      if (textEl) textEl.textContent = report.displayText;
+    }
+
+    function speakSmartWattReport() {
+      if (!("speechSynthesis" in window)) {
+        showSmartToast("warning", "Browser Tidak Mendukung Suara", "Fitur Text-to-Speech tidak tersedia di browser ini.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const report = buildSmartWattReportData();
+      const utterance = new SpeechSynthesisUtterance(report.speechText);
+      utterance.lang = "id-ID";
+      utterance.rate = 1.0;
+      utterance.pitch = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("id"));
+      if (idVoice) utterance.voice = idVoice;
+
+      const waveEl = document.getElementById("voiceWaveIndicator");
+      const stopBtn = document.getElementById("btnStopVoice");
+      const speakLabel = document.getElementById("btnSpeakLabel");
+
+      utterance.onstart = () => {
+        isSpeakingReport = true;
+        if (waveEl) { waveEl.classList.remove("hidden"); waveEl.classList.add("flex"); }
+        if (stopBtn) stopBtn.classList.remove("hidden");
+        if (speakLabel) speakLabel.textContent = "Membacakan Laporan...";
+      };
+
+      const resetVoiceUI = () => {
+        isSpeakingReport = false;
+        if (waveEl) { waveEl.classList.add("hidden"); waveEl.classList.remove("flex"); }
+        if (stopBtn) stopBtn.classList.add("hidden");
+        if (speakLabel) speakLabel.textContent = "Bacakan Report & Analisis";
+      };
+
+      utterance.onend = resetVoiceUI;
+      utterance.onerror = resetVoiceUI;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSmartWattVoice() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeakingReport = false;
+      const waveEl = document.getElementById("voiceWaveIndicator");
+      const stopBtn = document.getElementById("btnStopVoice");
+      const speakLabel = document.getElementById("btnSpeakLabel");
+      if (waveEl) { waveEl.classList.add("hidden"); waveEl.classList.remove("flex"); }
+      if (stopBtn) stopBtn.classList.add("hidden");
+      if (speakLabel) speakLabel.textContent = "Bacakan Report & Analisis";
+    }
+
+    function copySmartWattPrompt() {
+      const report = buildSmartWattReportData();
+      const fullText = `[WattSense SmartWatt Report]\n${report.displayText}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullText);
+        showSmartToast("success", "Laporan Disalin", "Ringkasan analisis berhasil disalin ke clipboard.");
+      }
+    }
+
+    function askExternalAI(provider) {
+      const report = buildSmartWattReportData();
+      const userQ = document.getElementById("smartWattQuestionInput").value.trim()
+        || "Berikan analisis efisiensi listrik, penyebab beban puncak, dan tips penghematan untuk data kost saya ini.";
+      const fullPrompt = `Saya menggunakan sistem monitoring listrik WattSense (PZEM-004T) di kost dengan batas MCB ${mcbLimitAmp} A (${mcbLimitWatt} W). Berikut data pengukuran saya:\n${report.promptContext}\n\nPertanyaan saya: ${userQ}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(fullPrompt).catch(() => {});
+      }
+
+      if (provider === "gemini") {
+        showSmartToast("info", "Membuka Gemini AI", "Prompt & data telemetri otomatis disalin — tinggal tempel (Ctrl+V) jika diperlukan.");
+        window.open("https://gemini.google.com/app", "_blank", "noopener");
+      } else {
+        const googleAiUrl = `https://www.google.com/search?udm=50&q=${encodeURIComponent(fullPrompt)}`;
+        window.open(googleAiUrl, "_blank", "noopener");
+      }
     }
 
     // =========================================================================
@@ -1423,7 +1737,7 @@
       } else if (menuKey === "trends") {
         switchView("dashboard");
         setTimeout(() => {
-          document.getElementById("sectionChart").scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("sectionSmartWatt").scrollIntoView({ behavior: "smooth", block: "center" });
         }, 60);
       } else if (menuKey === "hardware3d") {
         switchView("hardware3d");
@@ -1512,6 +1826,7 @@
     const initialTheme = savedTheme ? savedTheme : "light";
 
     document.getElementById("mcbInput").value = mcbLimitWatt;
+    document.getElementById("mcbAmpInput").value = mcbLimitAmp;
     document.getElementById("budgetInput").value = monthlyBudget;
     document.getElementById("pollIntervalSelect").value = String(pollSeconds);
     document.getElementById("toastAlertToggle").checked = toastAlertsEnabled;
@@ -1529,13 +1844,15 @@
     }
 
     function saveSettings() {
-      mcbLimitWatt = Number(document.getElementById("mcbInput").value) || 1300;
+      mcbLimitWatt = Number(document.getElementById("mcbInput").value) || 900;
+      mcbLimitAmp = Number(document.getElementById("mcbAmpInput").value) || 4;
       monthlyBudget = Number(document.getElementById("budgetInput").value) || 300000;
       pollSeconds = Number(document.getElementById("pollIntervalSelect").value) || 15;
       toastAlertsEnabled = document.getElementById("toastAlertToggle").checked;
       newRowNotifyEnabled = document.getElementById("newRowNotifyToggle").checked;
 
       localStorage.setItem("em_mcb_watt", mcbLimitWatt);
+      localStorage.setItem("em_mcb_amp", mcbLimitAmp);
       localStorage.setItem("em_monthly_budget", monthlyBudget);
       localStorage.setItem("em_poll_sec", pollSeconds);
       localStorage.setItem("em_toast_alerts", toastAlertsEnabled ? "1" : "0");
@@ -1544,7 +1861,7 @@
       startAutoSync();
       toggleModal("settingsModal", false);
       renderAll();
-      showSmartToast("success", "Pengaturan Disimpan", `Batas MCB ${mcbLimitWatt} W • Target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}/bln`);
+      showSmartToast("success", "Pengaturan Disimpan", `MCB ${mcbLimitAmp} A (${mcbLimitWatt} W) • Target Rp ${Math.round(monthlyBudget).toLocaleString("id-ID")}/bln`);
     }
 
     // =========================================================================
@@ -1584,7 +1901,6 @@
       ctx.fillStyle = "#082f49";
       ctx.fillRect(0, 0, lcdCanvas3D.width, lcdCanvas3D.height);
 
-      // Grid sel karakter 16x2 khas LCD I2C
       ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 16; c++) {
@@ -2023,7 +2339,6 @@
         explodeOffset: new THREE.Vector3(0, -1.2, 11.2)
       };
 
-      // Garis sumbu perakitan putus-putus (Assembly Centerlines)
       guideLinesGroup3D = new THREE.Group();
       guideLinesGroup3D.visible = false;
       const dashMat = new THREE.LineDashedMaterial({ color: 0x64748b, dashSize: 0.4, gapSize: 0.3 });
@@ -2627,6 +2942,8 @@
       const latest = rawLogs[rawLogs.length - 1];
 
       const ageMinutes = (Math.floor(Date.now() / 1000) - latest.unix) / 60;
+      const isOnline = ageMinutes <= 10;
+
       const pill = document.getElementById("statusPill");
       const statusText = document.getElementById("statusText");
       const pingEl = document.getElementById("statusPing");
@@ -2637,7 +2954,7 @@
       const sbNodeState = document.getElementById("sidebarNodeState");
       const sbSyncMini = document.getElementById("sidebarSyncMini");
 
-      if (ageMinutes > 10) {
+      if (!isOnline) {
         pill.className = "inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-700 border border-rose-500/25 dark:text-rose-300";
         pingEl.className = "hidden";
         dotEl.className = "relative inline-flex rounded-full h-2 w-2 bg-rose-500";
@@ -2700,7 +3017,9 @@
       }
 
       const smartLoadEl = document.getElementById("smartLoadBadge");
-      if (latest.power <= 15) {
+      if (!isOnline) {
+        smartLoadEl.textContent = "Sistem Offline";
+      } else if (latest.power <= 15) {
         smartLoadEl.textContent = "Beban Standby";
       } else if (latest.power <= 350) {
         smartLoadEl.textContent = "Beban Normal";
@@ -2727,17 +3046,20 @@
 
       const circumference = 257.6;
       const loadRatio = Math.min(1, Math.max(0, latest.power / mcbLimitWatt));
+      const ampRatio = mcbLimitAmp > 0 ? (latest.current / mcbLimitAmp) : 0;
       const offset = circumference * (1 - loadRatio);
       const gaugeEl = document.getElementById("gaugeProgress");
 
       gaugeEl.style.strokeDashoffset = offset.toFixed(1);
       document.getElementById("gaugePercentText").textContent = `${Math.round(loadRatio * 100)}% MCB`;
 
-      updateSutmFlowAnimation(latest);
+      // Animasi aliran listrik otomatis berhenti jika sistem offline
+      updateSutmFlowAnimation(latest, isOnline);
       renderHeatmap();
+      updateSmartWattSummary();
 
       const alerts = [];
-      if (ageMinutes > 10) {
+      if (!isOnline) {
         const a = { code: "offline", level: "rose", title: "Koneksi Perangkat Terputus", desc: `Data terakhir masuk pada ${latest.waktu} WIB.` };
         alerts.push(a);
         triggerSmartAlertEvent(a.code, a.level, a.title, a.desc);
@@ -2752,9 +3074,9 @@
         const a = { code: "overvolt", level: "rose", title: "Tegangan Listrik Tinggi", desc: `Tegangan terukur ${latest.voltage.toFixed(1)} V (di atas 242 V).` };
         alerts.push(a);
         triggerSmartAlertEvent(a.code, a.level, a.title, a.desc);
-      } else if (loadRatio >= 0.8) {
+      } else if (loadRatio >= 0.8 || ampRatio >= 0.85) {
         gaugeEl.setAttribute("stroke", "#fb7185");
-        const a = { code: "overload", level: "amber", title: "Beban Mendekati Batas MCB", desc: `Daya aktif ${latest.power.toFixed(0)} W (${Math.round(loadRatio * 100)}% dari ${mcbLimitWatt} W).` };
+        const a = { code: "overload", level: "amber", title: "Arus Mendekati Batas MCB Kost", desc: `Arus ${latest.current.toFixed(2)} A (${Math.round(ampRatio * 100)}% dari batas ${mcbLimitAmp} A).` };
         alerts.push(a);
         triggerSmartAlertEvent(a.code, a.level, a.title, a.desc);
       } else {
@@ -2793,14 +3115,11 @@
         alertsListEl.innerHTML = `
           <div class="p-3.5 rounded-2xl bg-[#e0f2fe] border border-sky-200 text-[#0284c7] dark:bg-sky-500/15 dark:border-sky-500/25 dark:text-sky-300">
             <div class="font-bold">Semua Parameter Normal</div>
-            <div class="mt-0.5 opacity-90">Tegangan (${latest.voltage.toFixed(1)} V), PF (${latest.pf.toFixed(2)}), dan beban (${latest.power.toFixed(0)} W) berada dalam batas aman.</div>
+            <div class="mt-0.5 opacity-90">Tegangan (${latest.voltage.toFixed(1)} V), arus (${latest.current.toFixed(2)} A / ${mcbLimitAmp} A), dan PF (${latest.pf.toFixed(2)}) berada dalam batas aman.</div>
           </div>
         `;
       }
 
-      const volts = filteredLogs.map(d => d.voltage).filter(v => v > 10);
-      const minV = volts.length ? Math.min(...volts) : 0;
-      const maxV = volts.length ? Math.max(...volts) : 0;
       const peakW = Math.max(...filteredLogs.map(d => d.power));
       const avgW = filteredLogs.reduce((s, d) => s + d.power, 0) / filteredLogs.length;
       const avgV = filteredLogs.reduce((s, d) => s + d.voltage, 0) / filteredLogs.length;
@@ -2809,15 +3128,28 @@
 
       document.getElementById("cardVolt").textContent = `${latest.voltage.toFixed(1)} V`;
       document.getElementById("cardVoltSub").textContent = "Min 198 V • Max 231 V (SPLN 1:1978)";
+
+      // Keterangan Arus sesuai MCB Kost (4 A)
+      const ampPercent = Math.round(ampRatio * 100);
+      const currSubEl = document.getElementById("cardCurrSub");
       document.getElementById("cardCurr").textContent = `${latest.current.toFixed(2)} A`;
+      currSubEl.textContent = `${ampPercent}% terpakai dari batas ${mcbLimitAmp} A`;
+      if (ampPercent >= 85) {
+        currSubEl.className = "text-[11px] text-rose-600 dark:text-rose-400 mt-1 font-bold";
+      } else if (ampPercent >= 60) {
+        currSubEl.className = "text-[11px] text-[#f97316] dark:text-orange-400 mt-1 font-semibold";
+      } else {
+        currSubEl.className = "text-[11px] text-[#0284c7] dark:text-sky-400 mt-1 font-medium";
+      }
+
       document.getElementById("cardPeak").textContent = `${peakW.toFixed(0)} W`;
       document.getElementById("cardAvgSub").textContent = `Rata-rata: ${avgW.toFixed(0)} W`;
       document.getElementById("cardTotalKwh").textContent = `${latest.energy.toFixed(2)} kWh`;
       document.getElementById("cardDailyAvg").textContent = `~ ${dailyAvgKwh.toFixed(2)} kWh / hari`;
 
-      // UPDATE KARTU BARU: DAYA AKTIF & FREKUENSI
+      // UPDATE KARTU DAYA AKTIF & FREKUENSI
       document.getElementById("cardActivePower").textContent = `${latest.power.toFixed(1)} W`;
-      document.getElementById("cardActivePowerSub").textContent = `${Math.round(loadRatio * 100)}% Kapasitas MCB`;
+      document.getElementById("cardActivePowerSub").textContent = `${Math.round(loadRatio * 100)}% Kapasitas MCB (${mcbLimitWatt} W)`;
       document.getElementById("cardFrequency").textContent = `${latest.frequency.toFixed(1)} Hz`;
       const freqDev = Math.abs(latest.frequency - 50.0);
       document.getElementById("cardFrequencySub").textContent = freqDev <= 0.5 ? "Stabil (Standar 50 Hz)" : `Deviasi ${freqDev.toFixed(1)} Hz`;
@@ -2942,11 +3274,11 @@
       `;
     }
 
-    function updateSutmFlowAnimation(latest) {
+    function updateSutmFlowAnimation(latest, isOnline = true) {
       const p = Math.max(0, Number(latest.power) || 0);
       const v = Number(latest.voltage) || 0;
       const a = Number(latest.current) || 0;
-      const live = p > 10;
+      const live = isOnline && p > 10;
 
       const wire1 = document.getElementById("wirePrimary");
       const wire2 = document.getElementById("wireSecondary");
@@ -2957,18 +3289,24 @@
         wire2.style.animationDuration = animDuration;
         wire1.style.animationPlayState = live ? "running" : "paused";
         wire2.style.animationPlayState = live ? "running" : "paused";
-        wire1.style.opacity = live ? "1" : "0.25";
-        wire2.style.opacity = live ? "1" : "0.25";
+        wire1.style.opacity = !isOnline ? "0.1" : (live ? "1" : "0.25");
+        wire2.style.opacity = !isOnline ? "0.1" : (live ? "1" : "0.25");
       }
 
       const flowSpeedLabel = document.getElementById("flowSpeedLabel");
       if (flowSpeedLabel) {
-        flowSpeedLabel.textContent = live ? `Suplai Aktif • ${Math.round(p)} W` : `Standby • ${Math.round(p)} W`;
+        if (!isOnline) {
+          flowSpeedLabel.className = "text-[11px] font-bold text-rose-600 dark:text-rose-400 tabular-nums";
+          flowSpeedLabel.textContent = "Sistem Offline • Aliran Berhenti";
+        } else {
+          flowSpeedLabel.className = "text-[11px] font-semibold text-[#0284c7] dark:text-sky-400 tabular-nums";
+          flowSpeedLabel.textContent = live ? `Suplai Aktif • ${Math.round(p)} W` : `Standby • ${Math.round(p)} W`;
+        }
       }
 
-      document.getElementById("flowVolt").textContent = `${v.toFixed(1)} V`;
-      document.getElementById("flowCurr").textContent = `${a.toFixed(2)} A`;
-      document.getElementById("flowPower").textContent = `${Math.round(p)} W`;
+      document.getElementById("flowVolt").textContent = !isOnline ? "0.0 V" : `${v.toFixed(1)} V`;
+      document.getElementById("flowCurr").textContent = !isOnline ? "0.00 A" : `${a.toFixed(2)} A`;
+      document.getElementById("flowPower").textContent = !isOnline ? "0 W" : `${Math.round(p)} W`;
     }
 
     function exportExcel() {
@@ -2999,6 +3337,10 @@
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
     }
 
     initChart();
